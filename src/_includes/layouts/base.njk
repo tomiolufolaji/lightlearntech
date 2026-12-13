@@ -12,6 +12,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ _title }}</title>
   <meta name="description" content="{{ _description }}">
+  {%- if site.googleSiteVerification %}
+  <meta name="google-site-verification" content="{{ site.googleSiteVerification }}">
+  {%- endif %}
   {%- if noindex %}
   <meta name="robots" content="noindex, follow">
   {%- else %}
