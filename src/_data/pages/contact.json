@@ -1,13 +1,10 @@
 {
+  "_comment": "Contact. Email, phone, location and social links are edited under Site settings. Form fields are edited under Contact form.",
   "meta": {
     "title": "Contact | LightLearnTech",
-    "description": "Get in touch with LightLearnTech for general enquiries, partnerships, volunteering, support or media requests."
+    "description": "For general enquiries, partnerships, volunteering or support, write to LightLearnTech. We read every message and reply as soon as we can."
   },
-  "hero": {
-    "eyebrow": "Contact",
-    "heading": "Get in Touch",
-    "text": "For general enquiries, partnerships, volunteering or support, please contact us."
-  },
+  "header": { "label": "Contact", "heading": "Get in touch.", "intro": "For general enquiries, partnerships, volunteering or support, write to us. We read every message and reply as soon as we can." },
   "detailsHeading": "Contact details",
-  "formHeading": "Send us a message"
+  "formHeading": "Send a message"
 }

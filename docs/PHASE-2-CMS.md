@@ -1,3 +1,5 @@
+> **Superseded (12 Nov 2026).** The admin dashboard was built as a custom CMS instead of Decap: it keeps the same Git-based idea (content in the repo, every save a commit, Netlify rebuilds), but signs in with a single access code (no GitHub accounts for editors), adds a draft preview branch, image upload with in-browser compression, and a Design panel. See README §2. This note is kept for the record.
+
 # Phase 2: recommended CMS / admin dashboard
 
 ## Recommendation: Decap CMS (Git-based), on the existing Netlify site

@@ -6,12 +6,52 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Admin dashboard API (/api/admin/*): netlify/functions/admin-api.mjs → cms/api.js.
+# Needs environment variables; see README → "Admin dashboard".
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # Redirect the www subdomain to the main domain (HTTPS is automatic on Netlify)
 [[redirects]]
   from = "https://www.lightlearntech.org/*"
   to = "https://lightlearntech.org/:splat"
   status = 301
   force = true
+
+# Old page addresses from the Phase 1 site
+[[redirects]]
+  from = "/about/"
+  to = "/about/our-story/"
+  status = 301
+[[redirects]]
+  from = "/what-we-do/"
+  to = "/programmes/our-approach/"
+  status = 301
+[[redirects]]
+  from = "/our-programme/"
+  to = "/programmes/our-approach/"
+  status = 301
+[[redirects]]
+  from = "/projects/"
+  to = "/impact/projects/"
+  status = 301
+[[redirects]]
+  from = "/projects/idp-camp-education-initiative/"
+  to = "/impact/projects/idp-camp-education-initiative/"
+  status = 301
+[[redirects]]
+  from = "/projects/*"
+  to = "/impact/projects/"
+  status = 301
+[[redirects]]
+  from = "/programmes/"
+  to = "/programmes/our-approach/"
+  status = 301
+[[redirects]]
+  from = "/impact/"
+  to = "/impact/our-impact/"
+  status = 301
 
 [[headers]]
   for = "/*"
@@ -23,6 +63,18 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
+
+# The admin must never be cached or indexed
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/cms-build.json"
+  [headers.values]
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/assets/*"

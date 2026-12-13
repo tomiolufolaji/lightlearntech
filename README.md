@@ -1,10 +1,9 @@
-# LightLearnTech website (Phase 1)
+# LightLearnTech website
 
-Static website for **LightLearnTech Initiative**, built with [Eleventy](https://www.11ty.dev/) and hosted on Netlify.
-All page copy lives in JSON and Markdown files, kept apart from the layout code, so it can move into a CMS in Phase 2.
+Static website for **LightLearnTech Initiative**, built with [Eleventy](https://www.11ty.dev/) and hosted on Netlify, with an **admin dashboard at `/admin/`** for editing text, images and design without touching code.
 
 - Live domain: https://lightlearntech.org
-- Phase 2 CMS recommendation: [docs/PHASE-2-CMS.md](docs/PHASE-2-CMS.md)
+- Admin dashboard: https://lightlearntech.org/admin/ (setup: §2)
 - Assumptions and content still needed: [docs/ASSUMPTIONS-AND-CONTENT-NEEDED.md](docs/ASSUMPTIONS-AND-CONTENT-NEEDED.md)
 
 ---
@@ -15,160 +14,170 @@ You need **Node.js 20 or newer**.
 
 ```bash
 npm install        # once
-npm start          # local preview with live reload at http://localhost:8080
+npm start          # local preview with live reload at http://localhost:8080 (for template/CSS work)
 npm run build      # production build into _site/
+npm run cms        # the site + admin dashboard locally: http://localhost:8090/admin/
 ```
 
 Other scripts:
 
 | Command | What it does |
 |---|---|
-| `npm run images` | Compresses photos placed in `photos-originals/` into WebP + JPEG at 800px and 1600px (see §5) |
-| `npm run brand` | Regenerates the social share card and PNG icons from `src/static/favicon.svg` |
+| `npm run cms:hash -- "code"` | Turns an admin access code into a hash for `ADMIN_ACCESS_CODE_HASH` (§2) |
+| `npm run images` | Compresses photos placed in `photos-originals/` into WebP + JPEG at 800px and 1600px (§6) |
+| `npm run brand` | Regenerates the social share card and PNG icons from the logo |
 
 > Forms only send email once the site is deployed on Netlify. Locally they will show an error when submitted.
 
 ### Deploy to Netlify (first time)
 
-1. Put this folder in a GitHub (or GitLab) repository.
-2. In Netlify: **Add new site → Import an existing project** and choose the repository. The build settings come from `netlify.toml` (`npm run build`, publish `_site`).
-3. **Domain:** Site configuration → Domain management → add `lightlearntech.org` (and `www.lightlearntech.org`). Follow Netlify's DNS instructions. HTTPS certificates are issued automatically. `www` redirects to the main domain.
-4. **Forms:** Site configuration → Forms → **Enable form detection**, then redeploy. You should see three forms: `volunteer`, `partner`, `contact`.
-5. **Email delivery:** Site configuration → Notifications → Emails and webhooks → **Form submission notifications** → add an email notification to `tomiolufolaji@gmail.com` for *Any form*.
-6. Send one test submission from each form on the live site and confirm the emails arrive. The subject line comes from the hidden `subject` field, e.g. `Contact form – LightLearnTech website (Support)`.
+1. Put this folder in a GitHub repository.
+2. In Netlify: **Add new site → Import an existing project** and choose the repository. The build settings come from `netlify.toml` (`npm run build`, publish `_site`, functions in `netlify/functions`).
+3. **Domain:** Site configuration → Domain management → add `lightlearntech.org` (and `www.lightlearntech.org`). HTTPS certificates are issued automatically. `www` redirects to the main domain.
+4. **Forms:** Site configuration → Forms → **Enable form detection**, then redeploy. You should see one form: contact.
+5. **Email delivery:** Site configuration → Notifications → Emails and webhooks → **Form submission notifications** → add an email notification to `lightlearntech@gmail.com` for *Any form*.
+6. Send one test submission from the contact form on the live site and confirm the emails arrive.
+7. Set up the admin dashboard (§2).
 
 After that, every push to the main branch rebuilds and redeploys automatically.
 
 ### Security
 
-`netlify.toml` sets HTTPS-only (HSTS), a strict Content-Security-Policy (no third-party scripts, styles, fonts or frames), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. There is no admin login in Phase 1.
-If you ever add an external script (for example analytics), add its domain to the CSP in `netlify.toml` **and** update the Privacy Policy.
+`netlify.toml` sets HTTPS-only (HSTS), a strict Content-Security-Policy (no third-party scripts, styles, fonts or frames), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. The admin dashboard runs under the same policy. If you ever add an external script (for example analytics), add its domain to the CSP in `netlify.toml` **and** update the Privacy Policy.
 
 ---
 
-## 2. Where the content lives
+## 2. Admin dashboard
 
-All text a non-developer might change is in `src/_data/` (JSON) or in Markdown files. Layout code is in `src/_includes/` and the page templates in `src/*.njk`. You do not need to touch those to change wording.
+### How it works
 
-| Page | URL | Content file(s) | Template |
-|---|---|---|---|
-| Site-wide (name, tagline, contact details, social links, registration number, menu, footer links) | all pages | `src/_data/site.json` | `src/_includes/components/header.njk`, `footer.njk` |
-| Home | `/` | `src/_data/pages/home.json`, `src/_data/focusAreas.json`, `src/_data/pathway.json` (`summary`) | `src/index.njk` |
-| About Us | `/about/` | `src/_data/pages/about.json` | `src/about.njk` |
-| What We Do | `/what-we-do/` | `src/_data/pages/whatWeDo.json`, `src/_data/focusAreas.json` | `src/what-we-do.njk` |
-| Our Programme | `/our-programme/` | `src/_data/pages/programme.json`, `src/_data/pathway.json` (`full`) | `src/our-programme.njk` |
-| Projects (list) | `/projects/` | `src/_data/pages/projects.json` | `src/projects.njk` |
-| Project pages | `/projects/<file-name>/` | `src/projects/*.md` (one file per project) | `src/_includes/layouts/project.njk` |
-| Get Involved | `/get-involved/` | `src/_data/pages/getInvolved.json`, forms in `src/_data/forms.json` | `src/get-involved.njk` |
-| Contact | `/contact/` | `src/_data/pages/contact.json`, `src/_data/forms.json`, details in `site.json` | `src/contact.njk` |
-| Privacy Policy | `/privacy-policy/` | `src/legal/privacy-policy.md` | `src/_includes/layouts/legal.njk` |
-| Safeguarding Statement | `/safeguarding/` | `src/legal/safeguarding.md` | `src/_includes/layouts/legal.njk` |
-| 404 page | any unknown URL | `src/404.njk` | |
-| Form “thank you” page (used only without JavaScript) | `/thank-you/` | `src/thank-you.njk` | |
-
-Each page's **search title and description** are in the `meta` block of its JSON file (or the `metaTitle` / `metaDescription` front matter in Markdown files). The share image is `src/assets/img/share-card.png`.
-
-Most homepage sections have a `"show": true` switch in `home.json`. Set it to `false` to hide a section.
-
-**Reusable components** live in `src/_includes/components/ui.njk`: `hero`, `sectionHead`, `card`, `projectCard`, `status`, `imageSlot`, `pathwaySummary`, `pathwayFull`, `ctaBand` and `form`. Styles are in `src/assets/css/main.css` (colour tokens at the top). The JavaScript, `src/assets/js/main.js`, only adds the mobile menu, form validation and in-page form success messages. The site works without it.
-
----
-
-## 3. Add a new project
-
-1. Copy `src/projects/idp-camp-education-initiative.md` and rename it, e.g. `src/projects/school-robotics-club.md`. The file name becomes the URL: `/projects/school-robotics-club/`.
-2. Edit the fields at the top:
-
-```yaml
-title: School Robotics Club
-order: 3                      # position in the list
-icon: bot                     # any icon name from https://lucide.dev/icons
-status: Planned               # Planned | Ongoing | Completed | In development
-location: Makurdi, Benue State, Nigeria
-projectDate: "January 2027"
-summary: One or two sentences for the project card.
-purpose: Why the project exists.
-findings: ""                  # optional "What we found" paragraph
-activitiesHeading: Activities
-activities:
-  - First activity
-  - Second activity
-progress: ""
-media: []                     # photos, see §5
-description: Sentence used for search engines and social sharing.
+```
+ Browser /admin/  ──►  /api/admin/*  (Netlify Function: netlify/functions/admin-api.mjs → cms/)
+                          │
+             Save draft   │  commit to the `cms-draft` branch ──► Netlify branch deploy = PREVIEW
+             Publish      │  merge `cms-draft` into `main`    ──► Netlify production deploy = LIVE SITE
+                          ▼
+                 GitHub repository (the content database: every change is versioned)
 ```
 
-3. Any field left empty (`""` or `[]`) is not shown. You can also write extra paragraphs in Markdown below the closing `---`.
-4. Save, commit and push. The project appears on `/projects/` automatically.
+- **Content** lives in the same JSON and Markdown files developers use (§3), so the admin and the code never disagree.
+- **Images** are resized and compressed to WebP in the browser, checked on the server (real PNG/JPEG/WebP only, max 4 MB), and committed to `src/assets/img/uploads/`.
+- **Design** (fonts, colours, text sizes, buttons, spacing) is saved to `src/_data/theme.json` and generated into `/assets/css/theme.css`. Every value is validated, so a setting can never inject arbitrary CSS.
+- **Sign-in:** one access code, checked only on the server. Sessions are signed cookies (HttpOnly, Secure, SameSite=Strict, 8 hours). After 5 wrong codes from one address, sign-in locks for 15 minutes; after 30 failures site-wide in an hour, it locks for everyone for 15 minutes. Counters are kept in Netlify Blobs.
+- A publish takes about a minute to appear (Netlify rebuild). The dashboard shows "Building…" until the preview or live site has caught up (it reads `/cms-build.json` on each deploy).
 
-To change which project is featured on the home page, set `featuredProject.projectSlug` in `src/_data/pages/home.json` to the project's file name (without `.md`).
+### One-time setup on Netlify
 
----
+1. **GitHub token.** GitHub → Settings → Developer settings → Fine-grained tokens → *Generate new token*. Repository access: **only this repository**. Permissions: **Contents: Read and write**. Copy the token.
+2. **Branch deploys.** Netlify → Site configuration → Build & deploy → Branches and deploy contexts → Branch deploys: **Let me add individual branches** → add `cms-draft`. The preview address is then `https://cms-draft--<your-netlify-site-name>.netlify.app`.
+3. **Environment variables.** Netlify → Site configuration → Environment variables (scope: Functions):
 
-## 4. Change contact details, social links or registration number
+   | Name | Value |
+   |---|---|
+   | `ADMIN_ACCESS_CODE_HASH` | output of `npm run cms:hash -- "your code"` (recommended), **or** `ADMIN_ACCESS_CODE` = the code itself |
+   | `SESSION_SECRET` | a random string of 32+ characters (e.g. `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). Changing it signs everyone out. |
+   | `GITHUB_TOKEN` | the token from step 1 |
+   | `GITHUB_REPO` | `tomiolufolaji/lightlearntech` |
+   | `CMS_PREVIEW_URL` | the branch deploy address from step 2 |
+   | `SITE_URL` | `https://lightlearntech.org` |
+   | `GITHUB_BRANCH`, `CMS_DRAFT_BRANCH` | optional, default `main` and `cms-draft` |
 
-Edit `src/_data/site.json`:
+4. Redeploy, open `/admin/`, sign in.
 
-```json
-"contact": {
-  "email": "tomiolufolaji@gmail.com",
-  "phoneDisplay": "+234 901 907 2073",
-  "phoneHref": "+2349019072073"
-},
-"registrationNumber": "",
-"social": { "instagram": "", "linkedin": "", "x": "", "facebook": "" }
-```
+**Access code:** the temporary code is set only in your local `.env` and in Netlify's environment variables, never in the code. Replace it with a long passphrase (12+ characters) before launch: run `npm run cms:hash -- "new passphrase"`, paste the result into `ADMIN_ACCESS_CODE_HASH`, delete `ADMIN_ACCESS_CODE`, and redeploy.
 
-- Leave a value empty (`""`) and it disappears from the site. Fill in a full URL (e.g. `"https://www.instagram.com/…"`) and the icon appears in the footer and on the Contact page.
-- The registration number appears in the footer once filled in.
-- The email is also used in the Privacy Policy and Safeguarding Statement automatically.
-- **If the contact email changes**, also update the email notification in Netlify (§1, step 5).
+### Running it locally
 
----
+Create `.env` from `.env.example` (only `ADMIN_ACCESS_CODE` or `ADMIN_ACCESS_CODE_HASH` is needed locally), then `npm run cms`:
 
-## 5. Photos and image slots
+- site and admin: http://localhost:8090/admin/, draft preview: http://localhost:8091/
+- drafts are kept in `.cms/` (ignored by Git); **Publish** writes them into `src/`. Commit and push with Git to put them on the real site.
 
-Phase 1 uses illustrations and icons only. **Image slots** are marked in the HTML with comments such as `<!-- IMAGE SLOT: About – Our Story … -->`. Until a photo is added, each slot shows a decorative brand panel.
+### What editors can do
 
-To add a photo:
+| Area | Where in the dashboard |
+|---|---|
+| Every heading, paragraph, button and list on each page | **Pages** → choose the page |
+| Team members and biographies, the founder | **Pages → About · Our Team**; founder under **Shared content → Founder** |
+| Projects (add, edit, delete) | **Projects** |
+| New simple pages (heading, intro, Markdown text) | **Pages → + Custom pages**, then link them from **Site settings → Nav** |
+| Gallery photos, hero banner photos, news stories | the page's photo fields (**Choose image**), **Impact · Gallery**, **News** |
+| Upload, replace (everywhere at once) and delete images | **Images and media** (deleting an image still in use asks first; the logo can only be replaced) |
+| Contact details, menu, partner, social links, contact form labels | **Site settings**, **Contact form** |
+| Fonts, colours, text sizes, buttons, spacing, content width | **Design** (with a live mini-preview and "Reset to original design") |
+| Check drafts, undo single changes, publish or discard | **Review and publish** |
 
-1. Make sure it follows the Safeguarding Statement: no identifiable children without recorded guardian consent, and never with names or exact locations.
-2. Put the original file in `photos-originals/` and run `npm run images`. Compressed WebP and JPEG versions appear in `src/assets/img/photos/`, and the command prints the width and height.
-3. Reference it in the slot's content field (`photo` in `home.json` / `about.json`, or `media` in a project file):
+Text in [square brackets] shows on the site as a dashed placeholder until replaced. In the home page hero heading, put \*stars\* around one word to give it the yellow underline. In Markdown text, `{email}` becomes the contact email link.
 
-```json
-"photo": { "file": "textbooks-delivery", "alt": "Boxes of new Mathematics textbooks", "width": 1600, "height": 1067 }
-```
+### Troubleshooting
 
-Photos are lazy-loaded, use WebP with a JPEG fallback, and are served at the right size for the screen.
-
----
-
-## 6. Forms and spam protection
-
-- All three forms are defined in `src/_data/forms.json` (labels, options, required fields, success messages and email subject line) and rendered by the `form` component.
-- Submissions go to **Netlify Forms**, which emails them to the contact address. Nothing is stored on the website itself. Netlify keeps a copy in its dashboard: **delete these at least every 30 days** (Forms → select form → delete submissions), as the Privacy Policy commits to.
-- Spam protection: a hidden **honeypot** field (`bot-field`; submissions that fill it are discarded), Netlify's built-in **Akismet spam filtering**, and a light per-visitor limit of one submission per form every 30 seconds. If spam becomes a problem, add Netlify's reCAPTCHA (`data-netlify-recaptcha="true"`) or move to a serverless function with Cloudflare Turnstile and IP rate limiting.
-- With JavaScript on, errors are shown next to each field with a summary at the top, and a success message replaces the form. Without JavaScript, the browser's own validation applies and the visitor lands on `/thank-you/`.
-- The Support button on Get Involved links to `/contact/?enquiry=Support#contact-form`, which pre-selects "Support". Any option can be pre-selected the same way.
-
----
-
-## 7. Hosting recommendation
-
-**Netlify (free Starter plan)** is recommended:
-
-- Free hosting for a site of this size, global CDN (fast for Nigerian mobile users and international funders), automatic HTTPS, and automatic deploys from Git.
-- Built-in form handling with email notifications and spam filtering, so no server or paid form service is needed. Check Netlify's current free-tier form limits. If volumes grow, a paid plan or a different form backend can be added without changing the design.
-- **Phase 2 fit:** a Git-based CMS (recommended: Decap CMS, see [docs/PHASE-2-CMS.md](docs/PHASE-2-CMS.md)) runs on the same host at `/admin/`, edits these same JSON and Markdown files, and triggers a rebuild on every save. No database or new hosting is needed.
-
-Cloudflare Pages is a good free alternative, but it has no built-in form handling, so forms would need a small Pages Function plus an email-sending service.
+- **"Please sign in" straight after signing in:** `SESSION_SECRET` is missing or changed between function instances; set it in Netlify.
+- **Preview stays on "Building…":** check that branch deploys are on for `cms-draft` and that `CMS_PREVIEW_URL` matches the branch deploy address.
+- **"The draft conflicts with a change made directly to the live branch":** a developer changed the same file in Git. Merge `main` into `cms-draft` (or discard the drafts) and try again.
+- **A publish broke the build:** Netlify keeps the previous version live. Fix the file or roll back the commit in GitHub; every publish is one merge commit.
 
 ---
 
-## 8. Quality checks performed
+## 3. Where the content lives
 
-- Built pages checked at **360px, 768px and 1280px**: no horizontal scrolling on any page. Mobile menu tested (opens, closes, closes with Escape).
-- Forms tested end to end against a local mock: required-field errors and the error summary, email format errors, the success message, the Support pre-fill, and the email subject including the form name.
-- Lighthouse (mobile, simulated slow 4G, run locally): **Accessibility 100, Best Practices 100, SEO 100** on all pages tested. **Performance 90–100** on the inner pages. The home page scored **86–99** across runs on the test machine; the variation came from the machine, and the page weight did not change between runs. Re-run PageSpeed Insights on the live site, where Netlify's compression and CDN apply.
-- Page weight is about 100 KB per page (one 40 KB font, no images to download, about 5 KB of JavaScript).
+Text in [square brackets] is a placeholder: it shows on the site with a dashed outline until you replace it. All of this is editable in the admin; developers can also edit the files directly.
+
+| What | File |
+|---|---|
+| Site name, tagline, contact details, location, social links, registration number, partner, menu | `src/_data/site.json` |
+| Copy used on several pages: vision, mission, belief, principles, who we reach, programmes, pathway, Get Involved cards, what support provides, giving details, questions, closing appeal, founder | `src/_data/shared.json` |
+| Each page's own text, photos, page title and search description | `src/_data/pages/<page>.json` (e.g. `home.json`, `ourTeam.json`, `gallery.json`, `news.json`) |
+| Design settings | `src/_data/theme.json` (→ `/assets/css/theme.css`; schema in `cms/theme.js`) |
+| Contact form fields and the thank-you message | `src/_data/forms.json` |
+| Each project | `src/projects/*.md` |
+| Custom pages made in the admin | `src/custom-pages/*.md` |
+| Privacy Policy, Safeguarding Statement | `src/legal/*.md` |
+
+Page templates (`src/*.njk`, `src/about/`, `src/programmes/`, `src/impact/`, `src/news/`) contain layout only. Each sets `pageKey`, which selects its file in `src/_data/pages/`. Shared parts: header `src/_includes/components/header.njk`, footer `footer.njk`, and reusable pieces in `ui.njk` (`ui.slot` renders a photo slot, or its placeholder until a photo is chosen). Styles are in `src/assets/css/main.css`; the design settings override its variables. `src/assets/js/main.js` adds the menu, gentle fade-ins, gallery filters and viewer, and form checks.
+
+Markdown files (projects, legal, custom pages) use **JSON front matter** (`---json`) so the admin can read and write them safely, and their bodies are plain Markdown, never run as templates.
+
+**Showing the impact figures:** in the admin (Impact · Our Impact) fill in at least three figure values and switch on *Show*.
+
+---
+
+## 4. Add a new project
+
+In the admin: **Projects → Add a project**. By hand: copy `src/projects/idp-camp-education-initiative.md` and rename it. The file name becomes `/impact/projects/<file-name>/`. `order` 1 is featured; `status` is Planned, Under way or Completed.
+
+---
+
+## 5. Change contact details, social links or registration number
+
+In the admin: **Site settings**. Empty values (location, registration number, social links) are hidden; fill one in and it appears in the footer and on the Contact page. If the contact email changes, also update the email notification in Netlify.
+
+---
+
+## 6. Photos
+
+Use only real LightLearnTech photos, never stock images. Never show a displaced child's face or name without a guardian's consent. Until a photo is chosen, each slot is a tinted block of the right size, labelled with the photo that belongs there.
+
+- **In the admin:** open the page, use **Choose image** on the photo slot (upload from there or pick from the library), and fill in the image description.
+- **By hand:** put the original in `photos-originals/`, run `npm run images`, and set the slot's `photo` to `{ "src": "/assets/img/photos/<name>-1600.webp", "alt": "…" }`.
+
+The logo is `src/assets/img/logo.webp` (replace it in **Images and media**). After replacing it by hand, run `npm run brand` to regenerate the icons and share card.
+
+---
+
+## 7. Forms and spam protection
+
+There is one form, on the Contact page: Name, Email, Subject and Message. It goes to **Netlify Forms**, which emails it to the contact address. Buttons elsewhere link to `/contact/?enquiry=Volunteering`, `Partnership` or `Support`, which pre-selects the Subject. Spam protection is a hidden honeypot field, Netlify's Akismet filtering and a 30-second limit per visitor. Delete stored submissions in Netlify at least every 30 days, as the Privacy Policy commits to.
+
+---
+
+## 8. Hosting
+
+**Netlify (free Starter plan):** free hosting at this size, global CDN, automatic HTTPS, deploys from Git, built-in form handling, and Functions + Blobs for the admin. Each admin save triggers a preview build and each publish a production build, so watch the monthly build minutes if the team saves very often.
+
+---
+
+## 9. Quality checks performed
+
+- Moving all copy out of the templates: the built HTML of every page is identical to before (apart from character escaping and the new `Disallow: /admin/` in robots.txt).
+- Every page checked in Microsoft Edge at 390px and 1280px: no sideways scrolling, no text under 13px, and links and buttons at least 40px tall.
+- Admin dashboard, tested end to end in Edge and against the API: sign-in (wrong code, lockout, sign-out), cross-site request refusal, content validation, saving drafts, preview, image upload/replace/delete, design changes, creating and deleting projects and pages, undo, publish, discard; no console or CSP errors; usable at phone, tablet and desktop widths. The GitHub publishing path was tested against a mock of the GitHub API, including merging alongside a developer's commit and refusing conflicting changes.

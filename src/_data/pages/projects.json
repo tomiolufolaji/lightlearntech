@@ -1,31 +1,11 @@
 {
+  "_comment": "Impact: Projects list page. Each project is edited under Projects. The project with order 1 is featured.",
   "meta": {
     "title": "Projects | LightLearnTech",
-    "description": "LightLearnTech projects, including the IDP Camp Education Initiative in Benue State, Nigeria, and the AI Learning Assistant for teachers."
+    "description": "Our work in schools and communities. Every project begins with listening: to teachers, to students and to the conditions they learn in."
   },
-  "hero": {
-    "eyebrow": "Projects",
-    "heading": "Our work in communities",
-    "text": "A showcase of LightLearnTech's work in communities."
-  },
-  "labels": {
-    "location": "Location",
-    "date": "Date",
-    "status": "Status",
-    "purpose": "Purpose",
-    "findings": "What we found",
-    "activities": "Activities",
-    "progress": "Progress",
-    "media": "Media",
-    "readMore": "View project",
-    "back": "All projects"
-  },
-  "cta": {
-    "heading": "Help us extend this work",
-    "text": "Equipment, educational resources, skills and partnerships all help more children learn.",
-    "buttons": [
-      { "label": "Get Involved", "url": "/get-involved/", "style": "primary" },
-      { "label": "Contact us", "url": "/contact/", "style": "secondary" }
-    ]
-  }
+  "header": { "label": "Projects", "heading": "Our work in schools and communities.", "intro": "Every project begins with listening: to teachers, to students and to the conditions they learn in." },
+  "featuredLabel": "Featured project",
+  "featuredLinkLabel": "Read about this project",
+  "allHeading": "All projects"
 }

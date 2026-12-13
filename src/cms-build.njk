@@ -1,0 +1,6 @@
+---
+permalink: /cms-build.json
+eleventyExcludeFromCollections: true
+---
+{#- Build stamp. The admin reads it to tell when a preview or live deploy has caught up with the latest save. -#}
+{{ buildInfo | dump | safe }}

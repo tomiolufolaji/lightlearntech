@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | LightLearnTech</title>
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <!-- Sign-in screen -->
+  <div class="login" id="login" hidden>
+    <form class="login__card" id="login-form" novalidate>
+      <img class="login__logo" src="/assets/img/logo-mark.webp" alt="" width="64" height="64">
+      <h1 class="login__title">LightLearnTech admin</h1>
+      <p class="login__text">Enter the admin access code to manage the website.</p>
+      <label class="field__label" for="login-code">Access code</label>
+      <input class="input" id="login-code" name="code" type="password" autocomplete="current-password" required maxlength="200">
+      <p class="login__error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit" id="login-submit">Sign in</button>
+      <a class="login__back" href="/">← Back to the website</a>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Admin sections">
+      <div class="sidebar__brand">
+        <img src="/assets/img/logo-mark.webp" alt="" width="36" height="36">
+        <span>LightLearnTech <small>Admin</small></span>
+      </div>
+      <nav class="sidebar__nav" id="nav"></nav>
+      <div class="sidebar__foot">
+        <a class="sidebar__link" href="/" target="_blank" rel="noopener">View website ↗</a>
+        <button class="sidebar__link" type="button" id="logout">Sign out</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" type="button" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar__title" id="topbar-title"></div>
+        <div class="topbar__actions">
+          <span class="status-pill" id="status-pill" hidden></span>
+          <a class="btn btn--ghost btn--sm" id="preview-link" href="#" target="_blank" rel="noopener" hidden>Preview</a>
+          <a class="btn btn--accent btn--sm" href="#/publish" id="publish-link">Publish</a>
+        </div>
+      </header>
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Image picker -->
+  <dialog class="modal" id="picker" aria-labelledby="picker-title">
+    <div class="modal__head">
+      <h2 id="picker-title">Choose an image</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal__tools">
+      <input class="input input--search" type="search" placeholder="Search images" id="picker-search" aria-label="Search images">
+      <label class="btn btn--primary btn--sm">Upload new<input type="file" accept="image/png,image/jpeg,image/webp" id="picker-upload" class="visually-hidden"></label>
+    </div>
+    <div class="modal__body"><div class="media-grid media-grid--picker" id="picker-grid"></div></div>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="modal modal--small" id="confirm" aria-labelledby="confirm-title">
+    <div class="modal__head"><h2 id="confirm-title">Are you sure?</h2></div>
+    <div class="modal__body"><p id="confirm-text"></p></div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+      <button class="btn btn--primary" type="button" data-ok>Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Image placement dialog -->
+  <dialog class="modal modal--placement" id="placement" aria-labelledby="placement-title">
+    <div class="modal__head">
+      <h2 id="placement-title">Place picture on page</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="placement-preview" id="placement-preview"></div>
+      <form id="placement-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="placement-page">Which page should this picture go to?</label>
+          <select class="select" id="placement-page" required></select>
+          <p class="field__hint">Choose the page where this picture will appear.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="placement-slot">Where on the page?</label>
+          <select class="select" id="placement-slot" required></select>
+          <p class="field__hint" id="placement-slot-hint">Select the photo slot or add as a new photo.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="placement-caption">Caption underneath the picture</label>
+          <input class="input" type="text" id="placement-caption" placeholder="Caption displayed underneath the photo">
+          <p class="field__hint">This caption is shown directly underneath or alongside the picture on the page.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="placement-alt">Image description (alt text)</label>
+          <input class="input" type="text" id="placement-alt" placeholder="Describe the photo for accessibility">
+          <p class="field__hint">For screen readers and visitors who cannot see the picture.</p>
+        </div>
+        <div class="notice notice--error" id="placement-error" hidden></div>
+      </form>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+      <button class="btn btn--primary" type="button" id="placement-submit">Save & place on page</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <noscript><p class="noscript">The admin needs JavaScript.</p></noscript>
+</body>
+</html>

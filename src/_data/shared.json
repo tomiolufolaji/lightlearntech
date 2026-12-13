@@ -1,0 +1,202 @@
+{
+  "_comment": "Copy that appears on more than one page. Taken word for word from the redesign brief. {email} is replaced with the contact email from site.json.",
+  "vision": "A future in which no child is defined by displacement or disadvantage, and every child has the education, the technology and the opportunity to discover what they are capable of.",
+  "mission": "To strengthen foundational learning and open a clear pathway into digital literacy, programming, robotics and emerging technology for underserved young people: students in secondary schools, children in IDP camps, and girls, who have an equal place at every step.",
+  "belief": "A child's circumstances should not define their potential.",
+  "principles": [
+    {
+      "title": "Education first",
+      "text": "Technology cannot replace reading, writing and numbers. We build those foundations before anything else.",
+      "icon": "book-open"
+    },
+    {
+      "title": "Teachers at the centre",
+      "text": "Our tools exist to support the teacher in the room, not to stand in for one.",
+      "icon": "presentation"
+    },
+    {
+      "title": "Girls by design",
+      "text": "We plan for girls to take part from the first lesson, not as an afterthought.",
+      "icon": "users"
+    }
+  ],
+  "whoWeReach": [
+    {
+      "title": "Secondary school students",
+      "text": "In schools around our communities, we introduce students to technology many have never used, and to the futures it can open.",
+      "photoLabel": "A secondary school classroom",
+      "tone": "blue",
+      "photo": {
+        "src": "",
+        "alt": ""
+      }
+    },
+    {
+      "title": "Children in IDP camps",
+      "text": "In the camps, we strengthen the Mathematics, English and Science that everything else depends on, then build towards digital skills.",
+      "photoLabel": "Children learning in an IDP camp",
+      "tone": "purple",
+      "photo": {
+        "src": "/assets/img/photos/idp-camp-09.webp",
+        "alt": "A LightLearnTech volunteer talks with children seated at classroom desks in the camp",
+        "width": 1600,
+        "height": 1200
+      }
+    },
+    {
+      "title": "Girls",
+      "text": "In every school and every camp, we plan for girls to take part from the first lesson and to be counted among those who go furthest.",
+      "photoLabel": "Girls taking part in a session",
+      "tone": "navy",
+      "photo": {
+        "src": "",
+        "alt": ""
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "title": "Foundational Education",
+      "text": "Curriculum-aligned textbooks, teaching materials and projected lessons that help teachers teach and children catch up.",
+      "url": "/programmes/foundational-education/"
+    },
+    {
+      "title": "Technology Exposure",
+      "text": "A first class in technology, programming and robotics, leading into a Programming or Robotics track.",
+      "url": "/programmes/technology-exposure/"
+    },
+    {
+      "title": "Girls in Technology",
+      "text": "A deliberate focus in every school and camp, so that girls join, stay and lead.",
+      "url": "/programmes/girls-in-technology/"
+    }
+  ],
+  "pathway": {
+    "label": "Our pathway",
+    "heading": "One step at a time, from the first textbook to the first line of code.",
+    "steps": [
+      {
+        "title": "Foundational education",
+        "text": "Reading, writing and numbers, taught from a proper curriculum."
+      },
+      {
+        "title": "Digital literacy",
+        "text": "First contact with computers and digital learning."
+      },
+      {
+        "title": "Programming",
+        "text": "Problem-solving and computational thinking through structured training."
+      },
+      {
+        "title": "STEM and robotics",
+        "text": "Hands-on building, engineering and practical challenges."
+      },
+      {
+        "title": "AI and innovation",
+        "text": "Exposure to emerging technology and new ways of learning."
+      }
+    ]
+  },
+  "getInvolved": {
+    "label": "Get involved",
+    "heading": "There is a place for you in this work.",
+    "intro": "Whether you have an hour, a skill, a network or a gift, it can reach a young person who is waiting to learn.",
+    "cards": [
+      {
+        "id": "volunteer",
+        "icon": "hand-heart",
+        "tone": "blue",
+        "title": "Volunteer",
+        "text": "Teach, mentor, build or organise. We welcome educators, software developers, engineers, designers and anyone willing to give their time and experience.",
+        "button": {
+          "label": "Volunteer with us",
+          "url": "/contact/?enquiry=Volunteering#contact-form"
+        }
+      },
+      {
+        "id": "partner",
+        "icon": "handshake",
+        "tone": "purple",
+        "title": "Partner with us",
+        "text": "We work with schools, companies, foundations and community organisations to widen access to education and technology. If our goals meet yours, let us talk.",
+        "button": {
+          "label": "Become a partner",
+          "url": "/contact/?enquiry=Partnership#contact-form"
+        }
+      },
+      {
+        "id": "support",
+        "icon": "gift",
+        "tone": "navy",
+        "title": "Support",
+        "text": "Your support puts real tools into real classrooms, through funding, equipment or educational resources.",
+        "button": {
+          "label": "Support our work",
+          "url": "/contact/?enquiry=Support#contact-form"
+        }
+      }
+    ],
+    "provides": {
+      "heading": "What your support provides",
+      "items": [
+        "Mathematics, English and Science textbooks",
+        "Curriculum and teaching materials",
+        "Rechargeable projectors",
+        "Laptops",
+        "Robotics kits and programming workbooks",
+        "Internet access and data",
+        "Charging stations",
+        "Desks and safe storage for equipment"
+      ],
+      "givingHeading": "Giving details",
+      "giving": "[Bank account or payment link]. To give equipment or materials, write to {email}."
+    }
+  },
+  "faq": {
+    "heading": "Questions people ask.",
+    "items": [
+      {
+        "q": "How can I support LightLearnTech?",
+        "a": "Through funding, equipment or educational resources."
+      },
+      {
+        "q": "Can I give equipment instead of money?",
+        "a": "Yes. Laptops, projectors, textbooks and robotics kits all go straight into classrooms. Write to {email}."
+      },
+      {
+        "q": "Do I need teaching experience to volunteer?",
+        "a": "No. Tell us what you can offer, and we will find the right place for it."
+      },
+      {
+        "q": "Can my school or organisation work with you?",
+        "a": "Yes. We partner with schools, companies, foundations and community groups. Write to {email}."
+      }
+    ]
+  },
+  "appeal": {
+    "heading": "Help a young person take the next step.",
+    "text": "Your time, your skills or your support can put a textbook, a lesson or a first line of code within reach.",
+    "primary": {
+      "label": "Support our work",
+      "url": "/get-involved/#support"
+    },
+    "secondary": {
+      "label": "Partner with us",
+      "url": "/get-involved/#partner"
+    }
+  },
+  "founder": {
+    "name": "Oluwatomi C. Olufolaji",
+    "role": "Founder, LightLearnTech",
+    "shortRole": "Founder",
+    "initials": "OO",
+    "portraitLabel": "[YOUR PORTRAIT]",
+    "portrait": {
+      "src": "/assets/img/team/oluwatomi-olufolaji.webp",
+      "alt": "Portrait of Oluwatomi C. Olufolaji, Founder of LightLearnTech",
+      "width": 640,
+      "height": 640
+    },
+    "bio": "Oluwatomi is an Industrial and Production Engineering undergraduate at the University of Ibadan, with a strong interest in robotics, artificial intelligence, programming and technological innovation. She has held leadership positions in student technology and STEM organisations, gaining experience in team management, project coordination and collaborative initiatives. Her technical experience spans C++ programming, Arduino development, robotics prototyping and software development, with growing expertise in AI and intelligent systems. She has contributed to projects involving AI-powered educational applications, embedded systems and intelligent robotics. A nationally recognised Informatics Olympiad competitor, she has earned multiple distinctions at state and national levels. Beyond engineering, she is a social impact advocate passionate about expanding educational and technological opportunities for underserved young people, and actively participates in community outreaches, technology education and STEM initiatives. She is also an avid reader and writer with interests in creativity and lifelong learning."
+  }
+}

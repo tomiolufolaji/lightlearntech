@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+permalink: /impact/gallery/
+pageKey: gallery
+---
+{#- Copy and photos: src/_data/pages/gallery.json. `categories` uses the filter keys.
+    Only real LightLearnTech photos and videos. No displaced child's face or name without a guardian's consent. -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.gallery -%}
+
+{{ ui.header(c.header) }}
+
+<section class="band band--white" aria-labelledby="gallery-heading">
+  <div class="wrap band__inner stack stack--tight">
+    <h2 id="gallery-heading" class="visually-hidden">Photos and videos</h2>
+    <ul class="filters" aria-label="Filter the gallery">
+      {%- for f in c.filters %}
+      <li><button class="filter" type="button" data-filter="{{ f.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f.label }}</button></li>
+      {%- endfor %}
+    </ul>
+    <ul class="gallery" data-gallery>
+      {%- for it in c.items %}
+      <li class="gallery__item" data-category="{{ it.categories }}">
+        <button type="button" aria-label="Open larger: {{ it.label }}">
+          {{ ui.slot(it.label, it.photo, "blue" if loop.index % 2 else "lilac-2") }}
+        </button>
+        <p class="gallery__caption" data-caption><span>{{ it.label }}</span> <span>{{ (it.caption or (it.photo and it.photo.caption)) | ph | safe }}</span></p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+  <div class="lightbox__frame">
+    <div data-lightbox-stage></div>
+    <p class="lightbox__caption" data-lightbox-caption></p>
+    <button class="lightbox__btn lightbox__btn--prev" type="button" data-prev aria-label="Previous photo">{{ iconSvg("chevron-left") | safe }}</button>
+    <button class="lightbox__btn lightbox__btn--next" type="button" data-next aria-label="Next photo">{{ iconSvg("chevron-right") | safe }}</button>
+    <button class="lightbox__close" type="button" data-close aria-label="Close">{{ iconSvg("x") | safe }}</button>
+  </div>
+</dialog>
+
+{{ ui.appeal() }}

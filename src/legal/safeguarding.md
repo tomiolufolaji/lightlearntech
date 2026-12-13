@@ -1,11 +1,14 @@
----
-layout: layouts/legal.njk
-permalink: /safeguarding/
-title: Safeguarding Statement
-eyebrow: Our commitment
-intro: The safety and wellbeing of every child comes first in everything we do.
-metaTitle: Safeguarding Statement | LightLearnTech
-metaDescription: LightLearnTech is committed to the safety and wellbeing of every child it works with. Read our safeguarding commitments and how to report a concern.
+---json
+{
+  "layout": "layouts/legal.njk",
+  "permalink": "/safeguarding/",
+  "title": "Safeguarding Statement",
+  "eyebrow": "Our commitment",
+  "intro": "The safety and wellbeing of every child comes first in everything we do.",
+  "metaTitle": "Safeguarding Statement | LightLearnTech",
+  "metaDescription": "LightLearnTech is committed to the safety and wellbeing of every child it works with. Read our safeguarding commitments and how to report a concern.",
+  "templateEngineOverride": "md"
+}
 ---
 LightLearnTech Initiative is committed to the safety and wellbeing of every child it works with.
 
@@ -19,6 +22,6 @@ Photos of children are published only with recorded consent from a parent or gua
 
 ## Reporting a concern
 
-If you have a concern about the safety or wellbeing of a child connected with our work, please report it confidentially to [{{ site.contact.email }}](mailto:{{ site.contact.email }}). Every concern is taken seriously.
+If you have a concern about the safety or wellbeing of a child connected with our work, please report it confidentially to {email}. Every concern is taken seriously.
 
 If a child is in immediate danger, contact the emergency services on **112**.

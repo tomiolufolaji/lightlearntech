@@ -1,74 +1,159 @@
 ---
 layout: layouts/base.njk
-pageKey: home
 permalink: /
+pageKey: home
 ---
-{#- Content: src/_data/pages/home.json, src/_data/focusAreas.json, src/_data/pathway.json -#}
+{#- Home. Layout and section order follow sample-homepage.html.
+    Copy: src/_data/pages/home.json (this page) and src/_data/shared.json (shared sections). -#}
 {%- import "components/ui.njk" as ui with context -%}
 {%- set c = pages.home -%}
 
-{{ ui.hero(c.hero, "home") }}
-
-{%- if c.challenge.show %}
-<section class="section section--soft" aria-labelledby="challenge-heading">
-  <div class="container narrow challenge">
-    {{ ui.sectionHead(c.challenge.eyebrow, c.challenge.heading, "", "challenge-heading") }}
-    {%- for p in c.challenge.paragraphs %}
-    <p class="lead">{{ p }}</p>
-    {%- endfor %}
-    {%- if c.challenge.statistic.text and c.challenge.statistic.source %}
-    <p class="lead">{{ c.challenge.statistic.text }}</p>
-    <p class="source">Source: {{ c.challenge.statistic.source }}{% if c.challenge.statistic.year %}, {{ c.challenge.statistic.year }}{% endif %}</p>
-    {%- endif %}
+{#- 1. Hero: royal blue blending into purple -#}
+<section class="band band--hero" aria-labelledby="page-heading">
+  <div class="wrap">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        {{ ui.label(site.shortLine, "light", true) }}
+        <h1 id="page-heading">{{ c.hero.heading | underlineWord | safe }}</h1>
+        <p class="hero__text">{{ c.hero.text }}</p>
+        <div class="btn-row hero__buttons">
+          <a class="btn btn--yellow" href="{{ c.hero.primaryButton.url }}">{{ c.hero.primaryButton.label }}</a>
+          <a class="btn btn--outline" href="{{ c.hero.secondaryButton.url }}">{{ c.hero.secondaryButton.label }}</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="collage__circle" aria-hidden="true"></div>
+        <div class="collage__item collage__item--a">{{ ui.slot(c.hero.collage.large.label, c.hero.collage.large.photo, "blue") }}</div>
+        <div class="collage__item collage__item--b">{{ ui.slot(c.hero.collage.small.label, c.hero.collage.small.photo, "lilac") }}</div>
+        <div class="collage__item collage__item--c">{{ ui.slot(c.hero.collage.wide.label, c.hero.collage.wide.photo, "blue-3") }}</div>
+      </div>
+    </div>
   </div>
 </section>
-{%- endif %}
 
-{%- if c.pathway.show %}
-<section class="section" aria-labelledby="pathway-heading">
-  <div class="container">
-    {{ ui.sectionHead(c.pathway.eyebrow, c.pathway.heading, "", "pathway-heading", "center") }}
-    <figure class="pathway-figure">
-      {{ ui.pathwaySummary(pathway.summary) }}
-      <figcaption class="pathway-figure__caption">{{ pathway.summary.caption }}</figcaption>
-    </figure>
-    <p class="text-center"><a class="link-arrow" href="{{ c.pathway.link.url }}">{{ c.pathway.link.label }} {{ iconSvg("arrow-right") | safe }}</a></p>
-  </div>
-</section>
-{%- endif %}
+{#- 2. Partner strip: navy -#}
+{{ ui.partnerStrip() }}
 
-{%- if c.whatWeDo.show %}
-<section class="section section--tint" aria-labelledby="wwd-heading">
-  <div class="container">
-    {{ ui.sectionHead(c.whatWeDo.eyebrow, c.whatWeDo.heading, "", "wwd-heading", "center") }}
-    <div class="grid grid--cards">
-      {%- for a in focusAreas %}
-      {{ ui.card({ icon: a.icon, title: a.title, text: a.summary, url: c.whatWeDo.cardLinkUrl ~ "#" ~ a.id, linkLabel: "Learn more" }) }}
+{#- 3. The gaps we work to close: pale blue with three solid cards -#}
+<section class="band band--pale" aria-labelledby="gaps-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head section-head--wide">
+      {{ ui.label(c.gaps.label) }}
+      <h2 id="gaps-heading">{{ c.gaps.heading }}</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for g in c.gaps.cards %}
+      <article class="card card--solid card--{{ g.tone }} reveal">
+        <span class="label label--light">{{ g.label }}</span>
+        <span class="stat{% if g.statStyle == 'words' %} stat--words{% endif %}">{{ g.stat }}</span>
+        <p class="card__grow">{{ g.text }}</p>
+        {%- if g.source %}
+        <p class="source">{{ g.source | ph | safe }}</p>
+        {%- endif %}
+      </article>
       {%- endfor %}
     </div>
   </div>
 </section>
-{%- endif %}
 
-{%- if c.featuredProject.show %}
-{%- set fp = collections.projects | findBySlug(c.featuredProject.projectSlug) %}
-{%- if fp %}
-<section class="section" aria-labelledby="featured-heading">
-  <div class="container split">
-    {{ ui.imageSlot(c.featuredProject.photo, "school", "split__media", "IMAGE SLOT: home featured project (pages/home.json → featuredProject.photo)") }}
-    <div class="split__copy">
-      <p class="eyebrow">{{ c.featuredProject.eyebrow }}</p>
-      <h2 id="featured-heading">{{ fp.data.title }}</h2>
-      <div class="project-card__meta">
-        {{ ui.status(fp.data.status) }}
-        {%- if fp.data.location %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ fp.data.location }}</span>{% endif %}
-      </div>
-      <p class="lead">{{ c.featuredProject.text }}</p>
-      <a class="btn btn--primary" href="{{ c.featuredProject.link.url }}">{{ c.featuredProject.link.label }}<span class="visually-hidden"> about our projects</span></a>
+{#- 4. Who we reach: white, three photo cards with a coloured top edge -#}
+<section class="band band--white" aria-labelledby="reach-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head">
+      {{ ui.label(c.reach.label) }}
+      <h2 id="reach-heading">{{ c.reach.heading }}</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for g in shared.whoWeReach %}
+      <article class="card card--outline card--top-{{ g.tone }} reveal">
+        {{ ui.slot(g.photoLabel, g.photo, "lilac" if g.tone == "purple" else "blue-2", "photo--h220") }}
+        <div class="card__body">
+          <h3>{{ g.title }}</h3>
+          <p>{{ g.text }}</p>
+        </div>
+      </article>
+      {%- endfor %}
     </div>
   </div>
 </section>
-{%- endif %}
-{%- endif %}
 
-{%- if c.cta.show %}{{ ui.ctaBand(c.cta, "dark") }}{% endif %}
+{#- 5. Our programmes: purple band, three white cards -#}
+<section class="band band--purple" id="programmes" aria-labelledby="programmes-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head">
+      {{ ui.label(c.programmes.label, "light") }}
+      <h2 id="programmes-heading">{{ c.programmes.heading }}</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for p in shared.programmes %}
+      <article class="card card--white reveal">
+        <span class="card__num" aria-hidden="true">{{ "0" ~ loop.index }}</span>
+        <h3>{{ p.title }}</h3>
+        <p class="card__grow">{{ p.text }}</p>
+        <a class="more" href="{{ p.url }}">{{ c.programmes.readMoreLabel }}<span class="visually-hidden"> about {{ p.title }}</span></a>
+      </article>
+      {%- endfor %}
+    </div>
+    <a class="more more--yellow-arrow" href="{{ c.programmes.link.url }}">{{ c.programmes.link.label }} {{ iconSvg("arrow-right") | safe }}</a>
+  </div>
+</section>
+
+{#- 6. Our pathway: navy -#}
+{{ ui.pathway() }}
+
+{#- 7. From our visits: pale lilac -#}
+<section class="band band--lilac" aria-labelledby="visits-heading">
+  <div class="wrap band__inner stack stack--tight">
+    <div class="split-head">
+      <div class="section-head">
+        <h2 id="visits-heading">{{ c.visits.heading }}</h2>
+        <p class="section-head__intro">{{ c.visits.intro }}</p>
+      </div>
+      <a class="more" href="{{ c.visits.link.url }}">{{ c.visits.link.label }} {{ iconSvg("arrow-right") | safe }}</a>
+    </div>
+    <div class="gallery gallery--home">
+      {%- for v in c.visits.items %}
+      <div class="gallery__item gallery__item--{{ loop.index }} reveal">{{ ui.slot(v.label, v.photo, "blue" if loop.index % 2 else "lilac-2", "photo--fill", "[YOUR PHOTO] ", v.caption or (v.photo and v.photo.caption)) }}</div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- 8. Founder's message: royal blue -#}
+<section class="band band--blue" aria-labelledby="founder-heading">
+  <div class="wrap band__inner">
+    <div class="founder">
+      <div class="founder__portrait">
+        <div class="founder__circle" aria-hidden="true"></div>
+        {{ ui.slot(shared.founder.portraitLabel, shared.founder.portrait, "on-blue", "", "") }}
+      </div>
+      <div class="founder__copy">
+        {{ ui.label(c.founder.label, "light") }}
+        <h2 id="founder-heading">{{ c.founder.heading }}</h2>
+        <p class="founder__text">{{ c.founder.text }}</p>
+        <div class="signature">
+          <span class="signature__name">{{ shared.founder.name }}</span>
+          <span class="signature__role">{{ shared.founder.shortRole }}</span>
+        </div>
+        <a class="more more--yellow-arrow" href="{{ c.founder.link.url }}">{{ c.founder.link.label }} {{ iconSvg("arrow-right") | safe }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- 9. Get involved: white, three cards -#}
+<section class="band band--white" aria-labelledby="involved-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head">
+      {{ ui.label(shared.getInvolved.label) }}
+      <h2 id="involved-heading">{{ shared.getInvolved.heading }}</h2>
+    </div>
+    {{ ui.involvedCards() }}
+  </div>
+</section>
+
+{#- 10. Questions people ask: pale blue -#}
+{{ ui.faq("pale") }}
+
+{#- 11. Closing appeal: plum -#}
+{{ ui.appeal() }}

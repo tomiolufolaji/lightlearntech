@@ -1,0 +1,20 @@
+{
+  "_comment": "Programmes: Our Approach. The five-step pathway is edited under Shared content → Pathway.",
+  "meta": {
+    "title": "Our Approach | LightLearnTech",
+    "description": "Education first. Technology enabled. Teachers remain at the centre of learning."
+  },
+  "header": { "label": "Our approach", "heading": "Education first. Technology enabled.", "intro": "" },
+  "statement": "Teachers remain at the centre of learning. Our role is to give them the curriculum, the materials and the tools to teach well, and to give their students somewhere to go next.",
+  "classroomHeading": "What we put in the classroom",
+  "classroom": [
+    "Textbooks and curriculum materials",
+    "Rechargeable projectors",
+    "Laptops",
+    "Educational videos",
+    "Programming workbooks",
+    "Robotics kits",
+    "Internet access where available",
+    "Charging stations and safe storage"
+  ]
+}

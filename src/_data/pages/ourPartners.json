@@ -1,0 +1,12 @@
+{
+  "_comment": "About: Our Partners. The partner's name, logo, description and website are edited under Site settings → Partner.",
+  "meta": {
+    "title": "Our Partners | LightLearnTech",
+    "description": "LightLearnTech works in collaboration with XploreSTEMi, alongside partners who share the goal."
+  },
+  "header": { "label": "Our partners", "heading": "We go further together.", "intro": "The gaps we work on are too wide for any one organisation. We are glad to work alongside partners who share the goal." },
+  "invite": {
+    "text": "If your school, company or foundation shares this goal, we would like to hear from you.",
+    "button": { "label": "Partner with us", "url": "/contact/?enquiry=Partnership#contact-form" }
+  }
+}

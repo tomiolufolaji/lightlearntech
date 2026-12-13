@@ -1,0 +1,17 @@
+{
+  "_comment": "News. Leave 'Stories' empty until the first story is ready; the suggested stories show as placeholders until then. The first story is featured. A story's link can point to a page on this site or elsewhere.",
+  "meta": {
+    "title": "News and stories | LightLearnTech",
+    "description": "Project updates, field reports and milestones from LightLearnTech."
+  },
+  "header": { "label": "News", "heading": "News and stories.", "intro": "Project updates, field reports and milestones from LightLearnTech." },
+  "emptyText": "Our first stories are on their way. Follow us on [social handle] to hear them first.",
+  "featuredLinkLabel": "Read the story",
+  "storiesHeading": "All stories",
+  "filters": ["All", "Project updates", "Field reports", "Student activities", "Technology", "Announcements"],
+  "stories": [],
+  "suggested": [
+    { "title": "What we saw in Benue", "category": "[Category]", "date": "[Date]", "summary": "[One-line summary]", "tint": "blue-2" },
+    { "title": "LightLearnTech and XploreSTEMi: working together", "category": "[Category]", "date": "[Date]", "summary": "[One-line summary]", "tint": "lilac" }
+  ]
+}

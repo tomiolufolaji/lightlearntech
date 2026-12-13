@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+permalink: /impact/our-impact/
+pageKey: ourImpact
+---
+{#- Copy: src/_data/pages/ourImpact.json. Keep figures.show false until at least three figures are real. -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.ourImpact -%}
+
+{{ ui.header(c.header) }}
+
+<section class="band band--white" aria-labelledby="outcomes-heading">
+  <div class="wrap band__inner">
+    <h2 id="outcomes-heading" class="visually-hidden">Outcomes</h2>
+    <ul class="outcomes">
+      {%- for o in c.outcomes %}
+      <li class="outcome reveal">
+        {{ iconSvg(o.icon) | safe }}
+        <div>
+          <h3>{{ o.title }}</h3>
+          <p>{{ o.text }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- if c.figures.show %}
+<section class="band band--navy" aria-labelledby="figures-heading">
+  <div class="wrap band__inner">
+    <h2 id="figures-heading" class="visually-hidden">Our numbers so far</h2>
+    <ul class="figures">
+      {%- for f in c.figures.items %}
+      <li><div class="figure__value">{{ f.value | ph | safe }}</div><p class="figure__label">{{ f.label }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{{ ui.appeal() }}

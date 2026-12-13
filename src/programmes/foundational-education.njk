@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+permalink: /programmes/foundational-education/
+pageKey: foundationalEducation
+---
+{#- Copy: src/_data/pages/foundationalEducation.json -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.foundationalEducation -%}
+
+{{ ui.header(c.header, "purple") }}
+
+<section class="band band--white" aria-label="Introduction">
+  <div class="wrap band__inner">
+    <div class="split">
+      <div class="split__copy">
+        <p class="lead">{{ c.intro.text }}</p>
+      </div>
+      {{ ui.slot(c.intro.photoLabel, c.intro.photo, "blue", "photo--h360") }}
+    </div>
+  </div>
+</section>
+
+<section class="band band--pale" aria-labelledby="receive-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head">
+      {{ ui.label(c.receive.label) }}
+      <h2 id="receive-heading" class="visually-hidden">{{ c.receive.label }}</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for it in c.receive.items %}
+      <article class="card card--white card--top-{{ it.tone }} reveal">
+        {{ iconSvg(it.icon, "icon card__icon") | safe }}
+        <h3>{{ it.title }}</h3>
+        <p>{{ it.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if c.assistant.show %}
+<section class="band band--navy" aria-labelledby="ai-heading">
+  <div class="wrap band__inner">
+    <div class="ai-panel reveal">
+      <span class="tag">{{ c.assistant.tag }}</span>
+      <h2 id="ai-heading">{{ c.assistant.heading }}</h2>
+      <p class="ai-panel__text">{{ c.assistant.text }}</p>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{{ ui.appeal() }}

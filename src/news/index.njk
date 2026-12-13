@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+permalink: /news/
+pageKey: news
+---
+{#- Copy and stories: src/_data/pages/news.json. The first story is featured.
+    Each story: { title, category, date, summary, url, photo: { src, alt } } -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.news -%}
+{%- set stories = c.stories -%}
+{%- set hasStories = stories and stories.length -%}
+
+{{ ui.header(c.header) }}
+
+<section class="band band--white" aria-labelledby="featured-heading">
+  <div class="wrap band__inner">
+    {%- if hasStories %}
+    {%- set f = stories[0] %}
+    <article class="project-feature">
+      {{ ui.slot(f.title, f.photo, "blue") }}
+      <div class="project-feature__copy">
+        <div class="meta"><span class="tag">{{ f.category }}</span><span>{{ f.date }}</span></div>
+        <h2 id="featured-heading">{% if f.url %}<a class="title-link" href="{{ f.url }}">{{ f.title }}</a>{% else %}{{ f.title }}{% endif %}</h2>
+        <p>{{ f.summary }}</p>
+        {%- if f.url %}
+        <a class="more" href="{{ f.url }}">{{ c.featuredLinkLabel }} {{ iconSvg("arrow-right") | safe }}</a>
+        {%- endif %}
+      </div>
+    </article>
+    {%- else %}
+    <h2 id="featured-heading" class="visually-hidden">Latest story</h2>
+    <p class="empty-state">{{ c.emptyText | ph | safe }}</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="band band--pale" aria-labelledby="stories-heading">
+  <div class="wrap band__inner stack stack--tight">
+    <h2 id="stories-heading">{{ c.storiesHeading }}</h2>
+    <ul class="filters" aria-label="Story categories">
+      {%- for f in c.filters %}
+      <li><button class="filter" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}"{% if not hasStories %} disabled{% endif %}>{{ f }}</button></li>
+      {%- endfor %}
+    </ul>
+    <ul class="grid grid--3 plain-list">
+      {%- for s in (stories if hasStories else c.suggested) %}
+      <li class="story-card reveal">
+        {{ ui.slot(s.title, s.photo, s.tint or "blue-2") }}
+        <div class="story-card__body">
+          <div class="meta"><span>{{ s.category | ph | safe }}</span><span>{{ s.date | ph | safe }}</span></div>
+          <h3>{% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3>
+          <p>{{ s.summary | ph | safe }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ ui.appeal() }}

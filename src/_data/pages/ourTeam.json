@@ -1,0 +1,41 @@
+{
+  "_comment": "About: Our Team. The founder's name, role, biography and portrait are edited under Shared content → Founder. Team members show in this order. Portraits look best square (640 x 640).",
+  "meta": {
+    "title": "Our Team | LightLearnTech",
+    "description": "The people behind LightLearnTech."
+  },
+  "header": { "label": "Our team", "heading": "The people behind LightLearnTech.", "intro": "[One line describing your team.]" },
+  "members": [
+    {
+      "name": "Peace Hanoch M.",
+      "photo": { "src": "/assets/img/team/peace-hanoch.webp", "alt": "Portrait of Peace Hanoch M." },
+      "bio": "Peace is a Civil Engineering graduate of the Air Force Institute of Technology, Kaduna, with a specialisation in Civil and Environmental Engineering. She is passionate about innovation, sustainable development, and engineering solutions that address real-world challenges. She brings strong problem-solving, analytical, and collaborative skills to the LightLearnTech team.",
+      "tone": "blue"
+    },
+    {
+      "name": "Joshua Nwobodo",
+      "photo": { "src": "/assets/img/team/joshua-nwobodo.webp", "alt": "Portrait of Joshua Nwobodo" },
+      "bio": "Joshua is an entrepreneur, writer, and English Language undergraduate at the University of Ibadan, with a strong interest in business, education, and social impact. He is passionate about developing ideas, creating opportunities, and empowering individuals through knowledge, creativity, and innovation. He brings an entrepreneurial mindset, strong communication skills, and a commitment to meaningful impact to the LightLearnTech team.",
+      "tone": "purple"
+    },
+    {
+      "name": "Caleb Nwobodo",
+      "photo": { "src": "/assets/img/team/caleb-nwobodo.webp", "alt": "Portrait of Caleb Nwobodo" },
+      "bio": "Caleb is a Medicine undergraduate at Obafemi Awolowo University with interests in technology, innovation, and personal development. A former PRO and Vice President of his secondary school's JETS Club, he has practical experience in Arduino, programming, and STEM projects. He brings leadership, creativity, and strong communication skills to the LightLearnTech team, with a passion for turning ideas into practical solutions.",
+      "tone": "blue"
+    },
+    {
+      "name": "Iyanuoluwa Adebayo",
+      "photo": { "src": "/assets/img/team/iyanuoluwa-adebayo.webp", "alt": "Portrait of Iyanuoluwa Adebayo" },
+      "bio": "Iyanuoluwa Adebayo is a student at the University of Toronto who is passionate about education and creating opportunities for young people. Her interest in teaching is demonstrated in her experience tutoring classmates and younger students, as well as her involvement in community service through the Duke of Edinburgh Award. Having served as Head Girl at Avi-Cenna International School, she has developed strong leadership, communication, and organizational skills. She is particularly interested in contributing to making quality education more accessible, encouraging young people to reach their potential, and equiping them with the knowledge and skills to shape their futures.",
+      "tone": "purple"
+    },
+    {
+      "name": "Nzube Chendo",
+      "photo": { "src": "/assets/img/team/nzube.webp", "alt": "Portrait of Nzube" },
+      "bio": "Nzube is an accomplished student leader with experience in student governance, technology initiatives, and team coordination. She has held key leadership positions, including Computer Society Vice President, JETS Club President, and FCS Public Relations Officer. A distinguished Informatics Olympiad competitor, she has earned multiple state and national awards and participated in the International Olympiad in Informatics. She has also earned recognition in STEM project competitions and actively contributed to technology bootcamps, solar energy projects, and community development initiatives.",
+      "tone": "blue"
+    }
+  ],
+  "closing": { "text": "Would you like to join us?", "link": { "label": "See how to get involved", "url": "/get-involved/" } }
+}

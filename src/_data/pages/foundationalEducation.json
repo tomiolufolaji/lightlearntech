@@ -1,0 +1,27 @@
+{
+  "_comment": "Programmes: Foundational Education.",
+  "meta": {
+    "title": "Foundational Education | LightLearnTech",
+    "description": "We begin with Mathematics, English and Science, taught from a clear curriculum by teachers who have what they need."
+  },
+  "header": { "label": "Foundational Education", "heading": "The basics come first.", "intro": "" },
+  "intro": {
+    "text": "A young person who cannot yet read with confidence is not ready to code. So we begin with Mathematics, English and Science, taught from a clear curriculum by teachers who have what they need.",
+    "photoLabel": "A classroom lesson",
+    "photo": { "src": "/assets/img/photos/idp-camp-06.webp", "alt": "A LightLearnTech volunteer writes arithmetic questions on a whiteboard in a camp classroom", "width": 1600, "height": 2133 }
+  },
+  "receive": {
+    "label": "What teachers receive",
+    "items": [
+      { "title": "For teachers", "text": "Curriculum-aligned textbooks, teaching materials and a structured timetable to teach from.", "icon": "book-open", "tone": "blue" },
+      { "title": "For the classroom", "text": "Rechargeable projectors that bring each lesson to life with preloaded educational videos and visual resources.", "icon": "projector", "tone": "purple" },
+      { "title": "For learners", "text": "Digital learning resources and guided time on laptops, with internet access where it is available.", "icon": "laptop", "tone": "navy" }
+    ]
+  },
+  "assistant": {
+    "show": true,
+    "tag": "In development",
+    "heading": "AI Learning Assistant",
+    "text": "We are building an assistant that turns a teacher's lesson into structured notes and clear visual materials, so that every lesson leaves something a learner can return to."
+  }
+}

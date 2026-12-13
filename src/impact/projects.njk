@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+permalink: /impact/projects/
+pageKey: projects
+---
+{#- Copy: src/_data/pages/projects.json. Projects come from src/projects/*.md. The one with order: 1 is featured; the rest form the grid. -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.projects -%}
+{%- set all = collections.projects -%}
+{%- set featured = all[0] -%}
+
+{{ ui.header(c.header) }}
+
+{%- if featured %}
+<section class="band band--white" aria-labelledby="featured-heading">
+  <div class="wrap band__inner">
+    <article class="project-feature">
+      {{ ui.slot(featured.data.photoLabel, featured.data.photo, "blue") }}
+      <div class="project-feature__copy">
+        {{ ui.label(c.featuredLabel) }}
+        <h2 id="featured-heading"><a class="title-link" href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
+        <div class="meta">
+          {{ ui.status(featured.data.status) }}
+          {%- if featured.data.location %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ featured.data.location | ph | safe }}</span>{% endif %}
+          {%- if featured.data.projectDate %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ featured.data.projectDate | ph | safe }}</span>{% endif %}
+        </div>
+        <p>{{ featured.data.summary | ph | safe }}</p>
+        <a class="more" href="{{ featured.url }}">{{ c.featuredLinkLabel }} {{ iconSvg("arrow-right") | safe }}</a>
+      </div>
+    </article>
+  </div>
+</section>
+{%- endif %}
+
+<section class="band band--pale" aria-labelledby="all-heading">
+  <div class="wrap band__inner stack">
+    <h2 id="all-heading">{{ c.allHeading }}</h2>
+    <ul class="grid grid--2 plain-list">
+      {%- for p in all %}
+      <li class="project-card reveal">
+        {{ ui.slot(p.data.photoLabel, p.data.photo, "blue-2" if loop.index % 2 else "lilac") }}
+        <div class="project-card__body">
+          <div class="meta">
+            {{ ui.status(p.data.status) }}
+            {%- if p.data.location %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ p.data.location | ph | safe }}</span>{% endif %}
+            {%- if p.data.projectDate %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ p.data.projectDate | ph | safe }}</span>{% endif %}
+          </div>
+          <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
+          <p>{{ p.data.summary | ph | safe }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ ui.appeal() }}

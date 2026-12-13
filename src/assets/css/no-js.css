@@ -1,7 +1,8 @@
-/* Loaded only when JavaScript is unavailable: show the menu in full, hide the toggle. */
+/* Loaded only when JavaScript is unavailable: show the whole menu, with every dropdown open. */
 .nav-toggle { display: none !important; }
-@media (max-width: 1119.98px) {
-  .site-nav { display: block; position: static; box-shadow: none; padding: 0 0 1rem; border: 0; max-height: none; }
+@media (max-width: 1023.98px) {
   .site-header { position: static; }
   .site-header__inner { flex-wrap: wrap; }
+  .site-nav { display: block; position: static; box-shadow: none; padding: 0 0 16px; width: 100%; max-height: none; }
+  .sub { display: flex; }
 }

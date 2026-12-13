@@ -1,12 +1,15 @@
----
-layout: layouts/legal.njk
-permalink: /privacy-policy/
-title: Privacy Policy
-eyebrow: Legal
-intro: How LightLearnTech collects, uses and protects the information you share with us through this website.
-metaTitle: Privacy Policy | LightLearnTech
-metaDescription: How LightLearnTech Initiative collects, uses, stores and protects personal data submitted through its website, in line with the Nigeria Data Protection Act 2023.
-updated: November 2026
+---json
+{
+  "layout": "layouts/legal.njk",
+  "permalink": "/privacy-policy/",
+  "title": "Privacy Policy",
+  "eyebrow": "Legal",
+  "intro": "How LightLearnTech collects, uses and protects the information you share with us through this website.",
+  "metaTitle": "Privacy Policy | LightLearnTech",
+  "metaDescription": "How LightLearnTech Initiative collects, uses, stores and protects personal data submitted through its website, in line with the Nigeria Data Protection Act 2023.",
+  "updated": "November 2026",
+  "templateEngineOverride": "md"
+}
 ---
 <!-- Draft for review: this policy should be checked by the LightLearnTech team (and, ideally, a data protection adviser) before launch. -->
 
@@ -14,7 +17,7 @@ This policy explains, in plain English, what personal data LightLearnTech Initia
 
 ## Who we are
 
-LightLearnTech Initiative is responsible for the personal data described in this policy. You can contact us about privacy at any time at [{{ site.contact.email }}](mailto:{{ site.contact.email }}).
+LightLearnTech Initiative is responsible for the personal data described in this policy. You can contact us about privacy at any time at {email}.
 
 ## What data we collect
 
@@ -65,7 +68,7 @@ Under the NDPA you have the right to:
 - object to, or ask us to restrict, how we use it;
 - withdraw your consent at any time.
 
-To make any of these requests, including **asking us to delete your data**, email [{{ site.contact.email }}](mailto:{{ site.contact.email }}) with the subject line "Data request". We will respond within 30 days. If you are not satisfied with our response, you can complain to the Nigeria Data Protection Commission.
+To make any of these requests, including **asking us to delete your data**, email {email} with the subject line "Data request". We will respond within 30 days. If you are not satisfied with our response, you can complain to the Nigeria Data Protection Commission.
 
 ## Cookies and analytics
 

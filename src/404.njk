@@ -1,22 +1,22 @@
 ---
 layout: layouts/base.njk
 permalink: /404.html
-metaTitle: Page not found | LightLearnTech
-metaDescription: Sorry, we couldn't find that page on the LightLearnTech website.
+pageKey: notFound
 noindex: true
 excludeFromSitemap: true
 ---
-<section class="section error-page">
-  <div class="container narrow text-center">
-    <span class="error-page__icon">{{ iconSvg("compass") | safe }}</span>
-    <p class="eyebrow">Error 404</p>
-    <h1>We couldn't find that page</h1>
-    <p class="lead">The page may have moved, or the link may be mistyped. These pages may help:</p>
+{%- import "components/ui.njk" as ui with context -%}
+{{ ui.header(pages.notFound.header) }}
+<section class="band band--white">
+  <div class="wrap band__inner simple-page">
     <ul class="link-grid">
-      {%- for item in site.nav %}
+      {%- for item in site.nav %}{% if item.items %}{% for sub in item.items %}
+      <li><a href="{{ sub.url }}">{{ sub.label }}</a></li>
+      {%- endfor %}{% else %}
       <li><a href="{{ item.url }}">{{ item.label }}</a></li>
-      {%- endfor %}
+      {%- endif %}{% endfor %}
     </ul>
-    <a class="btn btn--primary" href="/">Go to the home page</a>
+    <a class="btn btn--blue" href="{{ pages.notFound.button.url }}">{{ pages.notFound.button.label }}</a>
   </div>
 </section>
+{{ ui.appeal() }}

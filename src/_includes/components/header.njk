@@ -1,8 +1,9 @@
+{#- Site header: white and sticky. Six menu items and one button. Menu data: src/_data/site.json → nav -#}
 <header class="site-header">
-  <div class="container site-header__inner">
-    <a class="wordmark" href="/" aria-label="{{ site.name }} home">
-      {% include "components/mark.njk" %}
-      <span class="wordmark__text">{{ site.name }}</span>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="{{ site.name }} home">
+      <img class="brand__mark" src="/assets/img/logo-mark.webp" alt="" width="56" height="56">
+      <span class="brand__text">{{ site.name }}</span>
     </a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -14,11 +15,21 @@
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul class="site-nav__list">
         {%- for item in site.nav %}
-        {%- set active = (page.url == item.url) or (item.url != "/" and page.url.startsWith(item.url)) %}
-        <li><a class="site-nav__link" href="{{ item.url }}"{% if active %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- if item.items %}
+        <li class="nav-item nav-item--{{ item.tone }}{% if item.align == 'right' %} nav-item--right{% endif %}{% if item.items | hasUrl(page.url) %} is-current{% endif %}" data-dropdown>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="sub-{{ item.id }}">{{ item.label }}{{ iconSvg("chevron-down") | safe }}</button>
+          <ul class="sub" id="sub-{{ item.id }}">
+            {%- for sub in item.items %}
+            <li><a href="{{ sub.url }}"{% if page.url == sub.url %} aria-current="page"{% endif %}>{{ sub.label }}</a></li>
+            {%- endfor %}
+          </ul>
+        </li>
+        {%- else %}
+        <li class="nav-item"><a class="nav-link" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endif %}
         {%- endfor %}
       </ul>
-      <a class="btn btn--accent site-nav__cta" href="{{ site.headerButton.url }}">{{ site.headerButton.label }}</a>
+      <a class="btn btn--blue site-nav__cta" href="{{ site.headerButton.url }}">{{ site.headerButton.label }}</a>
     </nav>
   </div>
 </header>

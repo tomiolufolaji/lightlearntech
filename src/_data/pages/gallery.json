@@ -1,0 +1,43 @@
+{
+  "_comment": "Impact: Gallery. One entry per photo. 'Categories' uses the filter keys, separated by spaces (for example: girls schools). Only real LightLearnTech photos. No displaced child's face or name without a guardian's consent.",
+  "meta": {
+    "title": "Gallery | LightLearnTech",
+    "description": "Moments from LightLearnTech visits to secondary schools and IDP camps."
+  },
+  "header": { "label": "Gallery", "heading": "Moments from our visits.", "intro": "" },
+  "filters": [
+    { "key": "all", "label": "All" },
+    { "key": "schools", "label": "Secondary schools" },
+    { "key": "camps", "label": "IDP camps" },
+    { "key": "girls", "label": "Girls in tech" },
+    { "key": "teachers", "label": "Teachers" },
+    { "key": "programming", "label": "Programming" },
+    { "key": "robotics", "label": "Robotics" },
+    { "key": "events", "label": "Events" }
+  ],
+  "items": [
+    { "label": "A secondary school classroom", "caption": "[Place, date]", "categories": "schools", "photo": { "src": "", "alt": "" } },
+    { "label": "A class at the Benue camp", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-08.webp", "alt": "A volunteer writes maths questions on the whiteboard while children work at their desks", "width": 1600, "height": 1200 } },
+    { "label": "Girls at a laptop", "caption": "[Place, date]", "categories": "girls schools", "photo": { "src": "", "alt": "" } },
+    { "label": "A teacher at work", "caption": "[Place, date]", "categories": "teachers", "photo": { "src": "", "alt": "" } },
+    { "label": "Hands on a keyboard", "caption": "[Place, date]", "categories": "programming", "photo": { "src": "", "alt": "" } },
+    { "label": "A robotics kit in use", "caption": "[Place, date]", "categories": "robotics", "photo": { "src": "", "alt": "" } },
+    { "label": "Textbooks arriving", "caption": "[Place, date]", "categories": "camps teachers", "photo": { "src": "", "alt": "" } },
+    { "label": "Girls in a session", "caption": "[Place, date]", "categories": "girls", "photo": { "src": "", "alt": "" } },
+    { "label": "The team on a visit", "caption": "[Place, date]", "categories": "events", "photo": { "src": "", "alt": "" } },
+    { "label": "The team with children at the camp", "caption": "IDP camp, Benue State", "categories": "events camps", "photo": { "src": "/assets/img/photos/idp-camp-01.webp", "alt": "The LightLearnTech team with children and community members outside a classroom at the camp", "width": 1600, "height": 1200 } },
+    { "label": "A group photo after class", "caption": "IDP camp, Benue State", "categories": "events camps", "photo": { "src": "/assets/img/photos/idp-camp-02.webp", "alt": "Children and volunteers gathered for a group photo beside a classroom block", "width": 1600, "height": 1200 } },
+    { "label": "Learners show their work", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-03.webp", "alt": "Children hold up their completed worksheets, standing with two LightLearnTech volunteers", "width": 1600, "height": 1200 } },
+    { "label": "Proud of their answers", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-04.webp", "alt": "Children hold up their worksheets with volunteers outside the camp classroom", "width": 1600, "height": 1200 } },
+    { "label": "Maths on the whiteboard", "caption": "IDP camp, Benue State", "categories": "camps teachers", "photo": { "src": "/assets/img/photos/idp-camp-05.webp", "alt": "A volunteer writes maths problems on the whiteboard", "width": 1600, "height": 2133 } },
+    { "label": "A LightLearnTech lesson", "caption": "IDP camp, Benue State", "categories": "camps teachers", "photo": { "src": "/assets/img/photos/idp-camp-06.webp", "alt": "A volunteer writes arithmetic questions on a whiteboard titled LightLearnTech", "width": 1600, "height": 2133 } },
+    { "label": "After the lesson", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-07.webp", "alt": "Children holding their worksheets after a lesson", "width": 1600, "height": 1200 } },
+    { "label": "Talking with learners", "caption": "IDP camp, Benue State", "categories": "camps teachers", "photo": { "src": "/assets/img/photos/idp-camp-09.webp", "alt": "A volunteer talks with children seated at classroom desks", "width": 1600, "height": 1200 } },
+    { "label": "Handing out worksheets", "caption": "IDP camp, Benue State", "categories": "camps teachers", "photo": { "src": "/assets/img/photos/idp-camp-10.webp", "alt": "A volunteer hands out worksheets and pencils in a crowded classroom", "width": 1600, "height": 1200 } },
+    { "label": "A full classroom", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-11.webp", "alt": "A busy classroom with children working at desks", "width": 1600, "height": 1200 } },
+    { "label": "Introducing LightLearnTech", "caption": "IDP camp, Benue State", "categories": "camps events", "photo": { "src": "/assets/img/photos/idp-camp-12.webp", "alt": "A volunteer introduces LightLearnTech to children and camp staff", "width": 1600, "height": 1200 } },
+    { "label": "Speaking to the class", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-13.webp", "alt": "A volunteer speaks to a class of children seated at desks", "width": 1600, "height": 1200 } },
+    { "label": "Getting the class settled", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-14.webp", "alt": "Children taking their seats in a classroom at the camp", "width": 1600, "height": 1200 } },
+    { "label": "Ready to learn", "caption": "IDP camp, Benue State", "categories": "camps", "photo": { "src": "/assets/img/photos/idp-camp-15.webp", "alt": "Children seated and listening at the start of a session", "width": 1600, "height": 1200 } }
+  ]
+}

@@ -1,0 +1,67 @@
+---
+layout: layouts/base.njk
+permalink: /programmes/technology-exposure/
+pageKey: technologyExposure
+---
+{#- Copy: src/_data/pages/technologyExposure.json -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.technologyExposure -%}
+
+{{ ui.header(c.header, "purple") }}
+
+<section class="band band--white" aria-label="Introduction">
+  <div class="wrap band__inner">
+    <div class="split">
+      <div class="split__copy">
+        <p class="lead">{{ c.intro.text }}</p>
+      </div>
+      {{ ui.slot(c.intro.photoLabel, c.intro.photo, "lilac", "photo--h360") }}
+    </div>
+  </div>
+</section>
+
+<section class="band band--blue" aria-labelledby="stages-heading">
+  <div class="wrap band__inner stack stack--loose">
+    <div class="section-head">
+      {{ ui.label(c.stagesLabel, "light") }}
+      <h2 id="stages-heading" class="visually-hidden">{{ c.stagesLabel }}</h2>
+    </div>
+    <ol class="timeline">
+      {%- for s in c.stages %}
+      <li class="timeline__step reveal">
+        <div class="timeline__line" aria-hidden="true"></div>
+        <span class="timeline__num" aria-hidden="true">{{ loop.index }}</span>
+        <h3 class="timeline__title"><span class="visually-hidden">Stage {{ loop.index }}: </span>{{ s.title }}</h3>
+        <p class="timeline__text">{{ s.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band band--white" aria-labelledby="tracks-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head">
+      {{ ui.label(c.tracksLabel) }}
+      <h2 id="tracks-heading" class="visually-hidden">{{ c.tracksLabel }}</h2>
+    </div>
+    <div class="grid grid--2">
+      {%- for t in c.tracks %}
+      <article class="card card--white card--outline card--top-{{ t.tone }} track reveal">
+        {{ iconSvg(t.icon, "icon card__icon") | safe }}
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band band--lilac" aria-labelledby="beyond-heading">
+  <div class="wrap wrap--reading band__inner stack stack--tight">
+    <h2 id="beyond-heading">{{ c.beyond.heading }}</h2>
+    <p class="lead-text">{{ c.beyond.text }}</p>
+  </div>
+</section>
+
+{{ ui.appeal() }}

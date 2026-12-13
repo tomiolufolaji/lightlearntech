@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+permalink: /about/our-partners/
+pageKey: ourPartners
+---
+{#- Copy: src/_data/pages/ourPartners.json. Partner details: src/_data/site.json → partner -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.ourPartners -%}
+
+{{ ui.header(c.header) }}
+
+<section class="band band--navy" aria-labelledby="partner-name">
+  <div class="wrap band__inner">
+    <article class="partner-card reveal">
+      <a class="partner-card__logo" href="{{ site.partner.website }}" rel="noopener"><img src="{{ site.partner.logo }}" alt="{{ site.partner.name }} logo" width="156" height="62"></a>
+      <div class="partner-card__copy">
+        <span class="label">{{ site.partner.strip }}</span>
+        <h2 id="partner-name">{{ site.partner.name }}</h2>
+        <p>{{ site.partner.description | ph | safe }}</p>
+        {%- if site.partner.website %}
+        <a class="more" href="{{ site.partner.website }}" rel="noopener">Visit the {{ site.partner.name }} website {{ iconSvg("arrow-right") | safe }}</a>
+        {%- endif %}
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band band--lilac" aria-labelledby="invite-heading">
+  <div class="wrap band__inner">
+    <div class="invite">
+      <h2 id="invite-heading" class="visually-hidden">{{ c.invite.button.label }}</h2>
+      <p class="invite__text">{{ c.invite.text }}</p>
+      <a class="btn btn--blue" href="{{ c.invite.button.url }}">{{ c.invite.button.label }}</a>
+    </div>
+  </div>
+</section>
+
+{{ ui.appeal() }}

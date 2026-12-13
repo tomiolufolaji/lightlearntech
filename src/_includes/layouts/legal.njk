@@ -1,11 +1,13 @@
 ---
 layout: layouts/base.njk
 ---
+{#- Legal pages and custom pages. {email} in the Markdown body becomes the contact email link. -#}
 {%- import "components/ui.njk" as ui with context -%}
-{{ ui.hero({ eyebrow: eyebrow, heading: title, text: intro }) }}
-<section class="section">
-  <div class="container narrow prose">
-    {{ content | safe }}
-    {%- if updated %}<p class="source">Last updated: {{ updated }}</p>{% endif %}
+{{ ui.pageHeader(eyebrow, title, intro) }}
+<section class="band band--white">
+  <div class="wrap wrap--reading band__inner prose">
+    {{ content | emailLinks(site.contact.email) | safe }}
+    {%- if updated %}<p class="source-note">Last updated: {{ updated }}</p>{% endif %}
   </div>
 </section>
+{{ ui.appeal() }}

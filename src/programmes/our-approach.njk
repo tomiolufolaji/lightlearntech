@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+permalink: /programmes/our-approach/
+pageKey: ourApproach
+---
+{#- Copy: src/_data/pages/ourApproach.json. Pathway: src/_data/shared.json → pathway -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.ourApproach -%}
+
+{{ ui.header(c.header, "purple") }}
+
+<section class="band band--white" aria-label="Our approach">
+  <div class="wrap wrap--reading band__inner">
+    <p class="statement">{{ c.statement }}</p>
+  </div>
+</section>
+
+{{ ui.pathway() }}
+
+<section class="band band--pale" aria-labelledby="classroom-heading">
+  <div class="wrap band__inner stack">
+    <h2 id="classroom-heading">{{ c.classroomHeading }}</h2>
+    <ul class="check-list check-list--light">
+      {%- for it in c.classroom %}
+      <li>{{ iconSvg("check") | safe }}<span>{{ it }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ ui.appeal() }}

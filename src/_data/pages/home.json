@@ -1,57 +1,56 @@
 {
+  "_comment": "Home page. Sections shared with other pages (who we reach, programmes, pathway, get involved, questions, closing appeal, founder name) are edited under Shared content. Wrap one word of the hero heading in *stars* to give it the yellow underline.",
   "meta": {
     "title": "LightLearnTech | Education. Technology. Opportunity.",
-    "description": "LightLearnTech expands access to quality education and technology for underserved children and young people in Nigeria, including children in IDP camps, with a special focus on girls in technology."
+    "description": "LightLearnTech works to bring education and technology to the young people who have the least access to both: secondary school students, children in IDP camps, and girls."
   },
   "hero": {
-    "eyebrow": "LightLearnTech Initiative",
-    "heading": "Education. Technology. Opportunity.",
-    "text": "LightLearnTech works to expand access to quality education and technology for underserved children and young people. We strengthen foundational learning and develop pathways into digital literacy, programming, STEM, robotics and emerging technologies, equipping young people with the knowledge and skills to pursue future opportunities.",
-    "buttons": [
-      { "label": "Our Programme", "url": "/our-programme/", "style": "primary" },
-      { "label": "Get Involved", "url": "/get-involved/", "style": "secondary" }
-    ]
-  },
-  "challenge": {
-    "show": true,
-    "eyebrow": "The challenge",
-    "heading": "Displacement makes learning gaps harder to close",
-    "paragraphs": [
-      "Nigeria's education crisis is particularly severe for children affected by displacement.",
-      "For displaced children, limited access to quality teaching and learning resources makes gaps in foundational learning even harder to close."
-    ],
-    "statistic": {
-      "text": "",
-      "source": "",
-      "year": ""
+    "heading": "Circumstance should *never* decide a child's future.",
+    "text": "LightLearnTech works to bring education and technology to the young people who have the least access to both: secondary school students, children in IDP camps, and girls. We strengthen the basics first, then open the way into digital skills, programming and robotics.",
+    "primaryButton": { "label": "Support our work", "url": "/get-involved/#support" },
+    "secondaryButton": { "label": "Explore our programmes", "url": "#programmes" },
+    "collage": {
+      "large": { "label": "Students during a secondary school visit", "photo": { "src": "", "alt": "" } },
+      "small": { "label": "Girls at a laptop", "photo": { "src": "", "alt": "" } },
+      "wide": { "label": "A class at the Benue camp", "photo": { "src": "/assets/img/photos/idp-camp-08.webp", "alt": "A LightLearnTech volunteer writes maths questions on the whiteboard while children work at their desks in a camp classroom", "width": 1600, "height": 1200 } }
     }
   },
-  "pathway": {
-    "show": true,
-    "eyebrow": "Our pathway",
-    "heading": "From strong foundations to advanced technology",
-    "link": { "label": "See how our programme works", "url": "/our-programme/" }
-  },
-  "whatWeDo": {
-    "show": true,
-    "eyebrow": "What we do",
-    "heading": "Five connected areas of work",
-    "cardLinkUrl": "/what-we-do/"
-  },
-  "featuredProject": {
-    "show": true,
-    "eyebrow": "Featured project",
-    "projectSlug": "idp-camp-education-initiative",
-    "text": "Our first field engagement, at an IDP camp in Benue State, highlighted significant gaps in foundational learning and limited teaching resources.",
-    "link": { "label": "Read more", "url": "/projects/" },
-    "photo": null
-  },
-  "cta": {
-    "show": true,
-    "heading": "A child's circumstances should not define their potential.",
-    "buttons": [
-      { "label": "Volunteer", "url": "/get-involved/#volunteer", "style": "accent" },
-      { "label": "Partner with us", "url": "/get-involved/#partner", "style": "outline-light" }
+  "gaps": {
+    "label": "Why it matters",
+    "heading": "Three gaps stand between these young people and their future.",
+    "cards": [
+      { "label": "The learning gap", "stat": "70%", "statStyle": "number", "text": "of children in Nigeria cannot read with meaning or solve simple maths problems. In an IDP camp we visited in Benue, children were in class every day and still missing the basics.", "source": "Source: UNICEF Nigeria, 2022 [LINK TO THE UNICEF SOURCE]", "tone": "blue" },
+      { "label": "The technology gap", "stat": "Little or no exposure", "statStyle": "words", "text": "In secondary schools we visited, many students had little or no exposure to technology. In one, students had never heard of ChatGPT.", "source": "", "tone": "purple" },
+      { "label": "The gender gap", "stat": "Very few girls", "statStyle": "words", "text": "When technology training was offered, boys filled the room. Very few girls took part.", "source": "", "tone": "navy" }
     ]
+  },
+  "reach": {
+    "label": "Who we reach",
+    "heading": "Three groups. One promise."
+  },
+  "programmes": {
+    "label": "Our programmes",
+    "heading": "Education first. Technology next.",
+    "readMoreLabel": "Read more",
+    "link": { "label": "See how our approach works", "url": "/programmes/our-approach/" }
+  },
+  "visits": {
+    "heading": "From our visits.",
+    "intro": "Moments from the schools and camps where we work.",
+    "link": { "label": "Open the gallery", "url": "/impact/gallery/" },
+    "items": [
+      { "label": "School visit", "caption": "[Place, date]", "photo": { "src": "", "alt": "" } },
+      { "label": "Camp visit", "caption": "IDP camp, Benue State", "photo": { "src": "/assets/img/photos/idp-camp-01.webp", "alt": "The LightLearnTech team with children and community members outside a classroom at the camp", "width": 1600, "height": 1200 } },
+      { "label": "Teacher at work", "caption": "[Place, date]", "photo": { "src": "", "alt": "" } },
+      { "label": "Girls in a session", "caption": "[Place, date]", "photo": { "src": "", "alt": "" } },
+      { "label": "Hands on a keyboard", "caption": "[Place, date]", "photo": { "src": "", "alt": "" } },
+      { "label": "The team on a visit", "caption": "[Place, date]", "photo": { "src": "", "alt": "" } }
+    ]
+  },
+  "founder": {
+    "label": "A word from our founder",
+    "heading": "I want them to be known for their potential, not for where they grew up.",
+    "text": "I started LightLearnTech because of what I saw in classrooms close to home: students who had never touched the technology shaping their world, and girls missing from the room when it finally arrived. Then I saw children in an IDP camp attending class every day without the basics. We exist to change both.",
+    "link": { "label": "Read our story", "url": "/about/our-story/" }
   }
 }

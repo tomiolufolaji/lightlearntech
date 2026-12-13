@@ -1,0 +1,9 @@
+{
+  "_comment": "The 'page not found' (404) page.",
+  "meta": {
+    "title": "Page not found | LightLearnTech",
+    "description": "Sorry, we could not find that page on the LightLearnTech website."
+  },
+  "header": { "label": "Error 404", "heading": "We could not find that page.", "intro": "The page may have moved, or the link may be mistyped." },
+  "button": { "label": "Go to the home page", "url": "/" }
+}

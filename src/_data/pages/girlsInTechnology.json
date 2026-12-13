@@ -1,0 +1,20 @@
+{
+  "_comment": "Programmes: Girls in Technology.",
+  "meta": {
+    "title": "Girls in Technology | LightLearnTech",
+    "description": "A place for every girl, from the first lesson. We plan every class, in schools and in camps, so that girls take part from the start."
+  },
+  "header": { "label": "Girls in Technology", "heading": "A place for every girl, from the first lesson.", "intro": "" },
+  "opening": {
+    "text": "When technology training came to the schools we visited, boys filled the room. Very few girls took part. We do not accept that as normal.",
+    "photoLabel": "Girls at work in a session",
+    "photo": { "src": "", "alt": "" }
+  },
+  "belief": "Talent is shared equally between girls and boys. Opportunity is not.",
+  "commitmentsLabel": "Our commitments",
+  "commitments": [
+    { "title": "Present", "text": "We plan every class, in schools and in camps, so that girls take part from the start.", "tone": "blue" },
+    { "title": "Supported", "text": "We encourage girls to stay, to ask and to try again.", "tone": "purple" },
+    { "title": "Leading", "text": "We want girls counted among those who go furthest, into tracks, projects and competitions.", "tone": "navy" }
+  ]
+}

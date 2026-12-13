@@ -1,52 +1,50 @@
-{%- set socialLabels = { instagram: "Instagram", linkedin: "LinkedIn", x: "X (formerly Twitter)", facebook: "Facebook" } -%}
+{#- Footer: deep navy. Logo and tagline; the same menu groups as the header; contact details; social links. -#}
+{%- set socialLabels = { instagram: "Instagram", linkedin: "LinkedIn", x: "X", facebook: "Facebook" } -%}
 {%- set hasSocial = site.social.instagram or site.social.linkedin or site.social.x or site.social.facebook -%}
 <footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__brand">
-      <a class="wordmark wordmark--light" href="/" aria-label="{{ site.name }} home">
-        {% include "components/mark.njk" %}
-        <span class="wordmark__text">{{ site.name }}</span>
-      </a>
-      <p class="site-footer__mission">{{ site.missionLine }}</p>
-      <p class="site-footer__tagline">{{ site.tagline }}</p>
+  <div class="wrap site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="/" aria-label="{{ site.name }} home">
+          <img class="brand__mark brand__mark--boxed" src="/assets/img/logo-mark.webp" alt="" width="56" height="56" loading="lazy">
+          <span class="brand__text">{{ site.name }}</span>
+        </a>
+        <p class="site-footer__tagline">{{ site.tagline }}</p>
+      </div>
+
+      {%- for item in site.nav %}{% if item.items %}
+      <nav class="site-footer__col" aria-label="{{ item.label }}">
+        <h2 class="site-footer__heading">{{ item.label }}</h2>
+        {%- for sub in item.items %}
+        <a href="{{ sub.url }}">{{ sub.label }}</a>
+        {%- endfor %}
+        {%- if item.id == "impact" %}<a href="/news/">News and stories</a>{% endif %}
+      </nav>
+      {%- endif %}{% endfor %}
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Contact</h2>
+        {%- if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% else %}<span>{{ "[YOUR EMAIL]" | ph | safe }}</span>{% endif %}
+        {%- if site.contact.phoneDisplay %}<a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>{% else %}<span>{{ "[YOUR PHONE]" | ph | safe }}</span>{% endif %}
+        {%- if site.contact.location %}<span>{{ site.contact.location | ph | safe }}</span>{% endif %}
+        {%- if hasSocial %}
+        <h2 class="site-footer__heading site-footer__heading--sub">Follow us</h2>
+        {%- for key in ["instagram", "linkedin", "x", "facebook"] %}{% if site.social[key] %}
+        <a href="{{ site.social[key] }}" rel="noopener">{{ socialLabels[key] }}</a>
+        {%- endif %}{% endfor %}
+        {%- endif %}
+      </div>
     </div>
 
-    <nav class="site-footer__nav" aria-label="Footer">
-      <h2 class="site-footer__heading">Pages</h2>
-      <ul>
-        {%- for item in site.nav %}
+    <p class="site-footer__partner">In collaboration with {{ site.partner.name }}</p>
+
+    <div class="site-footer__base">
+      <p>&copy; {{ buildYear }} {{ site.legalName }}.{% if site.registrationNumber %} {{ site.registrationNumber | ph | safe }}{% endif %}</p>
+      <ul class="site-footer__legal">
+        {%- for item in site.legalLinks %}
         <li><a href="{{ item.url }}">{{ item.label }}</a></li>
         {%- endfor %}
       </ul>
-    </nav>
-
-    {%- if site.contact.email or site.contact.phoneDisplay or hasSocial %}
-    <div class="site-footer__contact">
-      <h2 class="site-footer__heading">Contact</h2>
-      <ul class="contact-list contact-list--light">
-        {%- if site.contact.email %}
-        <li>{{ iconSvg("mail") | safe }}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
-        {%- endif %}
-        {%- if site.contact.phoneDisplay %}
-        <li>{{ iconSvg("phone") | safe }}<a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a></li>
-        {%- endif %}
-      </ul>
-      {%- if hasSocial %}
-      {% include "components/social.njk" %}
-      {%- endif %}
     </div>
-    {%- endif %}
-  </div>
-
-  <div class="container site-footer__base">
-    <ul class="site-footer__legal">
-      {%- for item in site.legalLinks %}
-      <li><a href="{{ item.url }}">{{ item.label }}</a></li>
-      {%- endfor %}
-    </ul>
-    <p>
-      {%- if site.registrationNumber %}Registration number: {{ site.registrationNumber }}. {% endif -%}
-      &copy; {{ buildYear }} {{ site.legalName }}
-    </p>
   </div>
 </footer>

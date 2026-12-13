@@ -1,13 +1,8 @@
-{#- Base layout used by every page.
-    Page metadata comes from (in order): pages[pageKey].meta in src/_data/pages/*.json,
-    or metaTitle / metaDescription set in a page's front matter. -#}
-{%- if pageKey and pages[pageKey] -%}
-  {%- set _title = pages[pageKey].meta.title -%}
-  {%- set _description = pages[pageKey].meta.description -%}
-{%- else -%}
-  {%- set _title = metaTitle or (title ~ " | " ~ site.name) -%}
-  {%- set _description = metaDescription or site.missionLine -%}
-{%- endif -%}
+{#- Base layout used by every page. The title and description come from the page's content file
+    (src/_data/pages/<pageKey>.json → meta), or from metaTitle / metaDescription in front matter. -#}
+{%- set _meta = (pages[pageKey].meta if (pageKey and pages[pageKey]) else {}) -%}
+{%- set _title = metaTitle or _meta.title or (title ~ " | " ~ site.name) -%}
+{%- set _description = metaDescription or _meta.description or site.missionLine -%}
 {%- set _canonical = site.url ~ page.url | replace("index.html", "") -%}
 {%- set _image = site.url ~ (shareImage or site.defaultShareImage) -%}
 <!doctype html>
@@ -22,14 +17,17 @@
   {%- else %}
   <link rel="canonical" href="{{ _canonical }}">
   {%- endif %}
-  <meta name="theme-color" content="#0b1f4d">
+  <meta name="theme-color" content="{{ theme | themeColor }}">
 
-  <link rel="preload" href="/assets/fonts/lexend-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  {%- for f in theme | themeFonts %}
+  <link rel="preload" href="/assets/fonts/{{ f.file }}" as="font" type="font/woff2" crossorigin>
+  {%- endfor %}
   <link rel="stylesheet" href="/assets/css/main.css?v={{ buildDate }}">
+  <link rel="stylesheet" href="/assets/css/theme.css?v={{ buildInfo.built | replace(':', '') }}">
   <noscript><link rel="stylesheet" href="/assets/css/no-js.css"></noscript>
+  <script src="/assets/js/js-flag.js"></script>
   <script src="/assets/js/main.js?v={{ buildDate }}" defer></script>
 
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
@@ -48,7 +46,6 @@
   <meta name="twitter:title" content="{{ _title }}">
   <meta name="twitter:description" content="{{ _description }}">
   <meta name="twitter:image" content="{{ _image }}">
-  <meta name="twitter:image:alt" content="{{ site.defaultShareImageAlt }}">
   {%- if page.url == "/" %}
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
@@ -60,7 +57,7 @@
     "email": site.contact.email or undefined,
     "telephone": site.contact.phoneHref or undefined,
     "areaServed": "Nigeria",
-    "logo": site.url ~ "/apple-touch-icon.png"
+    "logo": site.url ~ "/icon-512.png"
   } | dump | safe }}</script>
   {%- endif %}
 </head>

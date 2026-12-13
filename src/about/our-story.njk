@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+permalink: /about/our-story/
+pageKey: ourStory
+---
+{#- Copy: src/_data/pages/ourStory.json and src/_data/shared.json -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.ourStory -%}
+
+{{ ui.header(c.header) }}
+
+{#- The story, in the founder's own voice, with the portrait beside it -#}
+<section class="band band--white" aria-label="Our story">
+  <div class="wrap band__inner">
+    <div class="story">
+      <div class="story__text">
+        {%- for para in c.story %}
+        <p>{{ para }}</p>
+        {%- endfor %}
+        <div class="signature signature--dark">
+          <span class="signature__name">{{ shared.founder.name }}</span>
+          <span class="signature__role">{{ shared.founder.shortRole }}</span>
+        </div>
+      </div>
+      <div class="story__portrait">
+        {{ ui.slot(shared.founder.portraitLabel, shared.founder.portrait, "blue", "", "") }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- Vision and Mission: two large panels, blue and purple -#}
+<section class="band vm" aria-label="Vision and mission">
+  <div class="vm__grid">
+    <div class="vm__panel band--blue">
+      <div class="vm__inner">
+        {{ ui.label(c.visionLabel, "light") }}
+        <p class="vm__text">{{ shared.vision }}</p>
+      </div>
+    </div>
+    <div class="vm__panel band--purple">
+      <div class="vm__inner">
+        {{ ui.label(c.missionLabel, "light") }}
+        <p class="vm__text">{{ shared.mission }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- Belief and principles on pale blue -#}
+<section class="band band--pale" aria-labelledby="principles-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head section-head--wide">
+      {{ ui.label(c.beliefLabel) }}
+      <h2 id="principles-heading">{{ shared.belief }}</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for pr in shared.principles %}
+      <article class="principle reveal">
+        {{ iconSvg(pr.icon) | safe }}
+        <h3>{{ pr.title }}</h3>
+        <p>{{ pr.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{#- Navy strip naming the three groups -#}
+<section class="band band--navy" aria-labelledby="groups-heading">
+  <div class="wrap groups-strip">
+    {{ ui.label(c.groupsLabel, "light") }}
+    <h2 id="groups-heading" class="visually-hidden">{{ c.groupsLabel }}</h2>
+    <ul class="groups">
+      {%- for g in shared.whoWeReach %}
+      <li><span class="dot" aria-hidden="true"></span>{{ g.title }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{{ ui.appeal() }}

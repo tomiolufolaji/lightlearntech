@@ -1,0 +1,17 @@
+{
+  "_comment": "About: Our Story. Vision, mission, belief, principles and the three groups are edited under Shared content.",
+  "meta": {
+    "title": "Our Story | LightLearnTech",
+    "description": "How LightLearnTech began: a few school visits, a camp in Benue, and a commitment to secondary school students, children in IDP camps, and girls."
+  },
+  "header": { "label": "Our story", "heading": "It began with a few school visits.", "intro": "" },
+  "story": [
+    "I started LightLearnTech because of what I saw in classrooms close to home. In the secondary schools I visited, many students had little or no exposure to technology. In one school, no one had heard of ChatGPT. When technology training was offered, it was mostly boys who came forward, and very few girls.",
+    "As I looked further, I read about children living in Nigeria's IDP camps, and then I went to see for myself. In a camp in Benue, children were in class, but many could not yet do basic Mathematics or follow a full instruction in English. Their teachers were doing their best with almost nothing.",
+    "LightLearnTech exists to close these gaps together: in secondary schools, in IDP camps, and for girls in both. We want every one of these young people to be known for their potential, not for their circumstances."
+  ],
+  "visionLabel": "Our vision",
+  "missionLabel": "Our mission",
+  "beliefLabel": "What we believe",
+  "groupsLabel": "Who we reach"
+}

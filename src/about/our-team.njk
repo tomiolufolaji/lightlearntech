@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+permalink: /about/our-team/
+pageKey: ourTeam
+---
+{#-
+  Copy: src/_data/pages/ourTeam.json (team members, in display order) and src/_data/shared.json → founder.
+  Portraits are square images (640 x 640 works well). Without a photo, a coloured square with a
+  [Portrait] placeholder shows.
+-#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.ourTeam -%}
+
+{{ ui.header(c.header) }}
+
+{#- The founder first, in a wide white card -#}
+<section class="band band--navy" aria-labelledby="founder-name">
+  <div class="wrap band__inner">
+    <article class="team-feature reveal">
+      {%- if shared.founder.portrait and shared.founder.portrait.src %}
+      {{ ui.photo("", "blue", "", shared.founder.portrait) }}
+      {%- else %}
+      <div class="person__portrait person__portrait--blue team-feature__portrait" aria-hidden="true">
+        <span aria-hidden="true">{{ shared.founder.initials }}</span>
+        <span class="person__portrait-note">{{ "[Portrait]" | ph | safe }}</span>
+      </div>
+      {%- endif %}
+      <div class="team-feature__copy">
+        <span class="person__role">{{ shared.founder.shortRole }}</span>
+        <h2 id="founder-name" class="person__name person__name--large">{{ shared.founder.name }}</h2>
+        <p>{{ shared.founder.bio | ph | safe }}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+{#- The team: three per row -#}
+<section class="band band--white" aria-labelledby="team-heading">
+  <div class="wrap band__inner stack">
+    <h2 id="team-heading" class="visually-hidden">Team members</h2>
+    <ul class="grid grid--3 plain-list">
+      {%- for p in c.members %}
+      <li class="person reveal">
+        {%- if p.photo and p.photo.src %}
+        <img class="person__photo" src="{{ p.photo.src }}" alt="{{ p.photo.alt }}" width="640" height="640" loading="lazy">
+        {%- if p.photo.caption or p.caption %}<p class="person__photo-caption">{{ p.photo.caption or p.caption }}</p>{% endif %}
+        {%- else %}
+        <div class="person__portrait person__portrait--{{ p.tone }}" aria-hidden="true">{{ "[Portrait]" | ph | safe }}</div>
+        {%- endif %}
+        <div class="person__body">
+          <h3 class="person__name">{{ p.name | ph | safe }}</h3>
+          <p class="person__bio">{{ p.bio | ph | safe }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="closing-line">{{ c.closing.text }} <a class="more" href="{{ c.closing.link.url }}">{{ c.closing.link.label }} {{ iconSvg("arrow-right") | safe }}</a></p>
+  </div>
+</section>
+
+{{ ui.appeal() }}

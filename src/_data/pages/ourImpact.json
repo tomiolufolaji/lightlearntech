@@ -1,0 +1,25 @@
+{
+  "_comment": "Impact: Our Impact. Keep the figures row hidden until at least three figures are real, then fill in each value and switch 'Show' on.",
+  "meta": {
+    "title": "Our Impact | LightLearnTech",
+    "description": "The change LightLearnTech is working toward. We are a young organisation, and we will publish our numbers as we earn them."
+  },
+  "header": { "label": "Our impact", "heading": "The change we are working toward.", "intro": "We are a young organisation, and we will publish our numbers as we earn them. These are the outcomes we hold ourselves to." },
+  "outcomes": [
+    { "title": "Access", "text": "More young people in schools and IDP camps learning from a proper curriculum with proper materials.", "icon": "book-open" },
+    { "title": "Digital literacy", "text": "Students who can use a computer with confidence.", "icon": "laptop" },
+    { "title": "Girls in technology", "text": "Girls taking part, staying and leading in technology classes.", "icon": "users" },
+    { "title": "Thinking skills", "text": "Stronger problem-solving, creativity and critical thinking through hands-on projects.", "icon": "lightbulb" },
+    { "title": "Wider horizons", "text": "Knowledge, experiences and opportunities that reach beyond the classroom and the camp.", "icon": "globe" },
+    { "title": "Readiness", "text": "Young people prepared for further education, work and enterprise in a technology-driven world.", "icon": "graduation-cap" }
+  ],
+  "figures": {
+    "show": false,
+    "items": [
+      { "value": "[Number]", "label": "learners reached" },
+      { "value": "[Number]", "label": "schools and camps visited" },
+      { "value": "[Percentage]", "label": "of technology learners who are girls" },
+      { "value": "[Number]", "label": "teachers supported" }
+    ]
+  }
+}

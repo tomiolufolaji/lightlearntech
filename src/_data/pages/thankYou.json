@@ -1,0 +1,9 @@
+{
+  "_comment": "Shown after the contact form is sent without JavaScript. The message itself is edited under Contact form → Success.",
+  "meta": {
+    "title": "Message sent | LightLearnTech",
+    "description": "Thank you for contacting LightLearnTech."
+  },
+  "header": { "label": "Message sent", "heading": "Thank you." },
+  "button": { "label": "Return to the home page", "url": "/" }
+}

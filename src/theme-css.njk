@@ -1,0 +1,6 @@
+---
+permalink: /assets/css/theme.css
+eleventyExcludeFromCollections: true
+---
+{#- Design settings from src/_data/theme.json (edited in the admin under Design). Validated in cms/theme.js. -#}
+{{ theme | themeCss | safe }}

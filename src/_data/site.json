@@ -1,9 +1,10 @@
 {
+  "_comment": "Site-wide settings. Anything in [square brackets] is a placeholder that shows on the site until it is filled in. Empty values (location, registrationNumber, social URLs) are simply hidden; fill one in and it appears in the footer and on the Contact page.",
   "name": "LightLearnTech",
   "legalName": "LightLearnTech Initiative",
   "tagline": "Reforming and Enhancing Futures through Technology and Education",
   "shortLine": "Education. Technology. Opportunity.",
-  "missionLine": "Expanding access to quality education and technology for underserved children and young people in Nigeria.",
+  "missionLine": "LightLearnTech brings education and technology to the young people who have the least access to both: secondary school students, children in IDP camps, and girls.",
   "url": "https://lightlearntech.org",
   "locale": "en_GB",
   "lang": "en-GB",
@@ -11,9 +12,10 @@
   "defaultShareImageAlt": "LightLearnTech: Education. Technology. Opportunity.",
 
   "contact": {
-    "email": "tomiolufolaji@gmail.com",
+    "email": "lightlearntech@gmail.com",
     "phoneDisplay": "+234 901 907 2073",
-    "phoneHref": "+2349019072073"
+    "phoneHref": "+2349019072073",
+    "location": ""
   },
 
   "registrationNumber": "",
@@ -25,17 +27,43 @@
     "facebook": ""
   },
 
+  "partner": {
+    "name": "XploreSTEMi",
+    "strip": "In collaboration with",
+    "logo": "/assets/img/partners/xplorestemi.png",
+    "logoOnDark": "/assets/img/partners/xplorestemi-white.png",
+    "description": "XploreSTEMi is a STEM incubator empowering primary and secondary school students across Africa through hands-on robotics bootcamps, programming courses, practical electronics, and tech career mentorship. [What LightLearnTech and XploreSTEMi do together.]",
+    "website": "https://www.xplorestemi.org/"
+  },
+
   "nav": [
     { "label": "Home", "url": "/" },
-    { "label": "About Us", "url": "/about/" },
-    { "label": "What We Do", "url": "/what-we-do/" },
-    { "label": "Our Programme", "url": "/our-programme/" },
-    { "label": "Projects", "url": "/projects/" },
-    { "label": "Get Involved", "url": "/get-involved/" },
-    { "label": "Contact", "url": "/contact/" }
+    { "label": "About", "id": "about", "tone": "blue", "items": [
+      { "label": "Our Story", "url": "/about/our-story/" },
+      { "label": "Our Team", "url": "/about/our-team/" },
+      { "label": "Our Partners", "url": "/about/our-partners/" }
+    ] },
+    { "label": "Programmes", "id": "programmes", "tone": "purple", "items": [
+      { "label": "Foundational Education", "url": "/programmes/foundational-education/" },
+      { "label": "Technology Exposure", "url": "/programmes/technology-exposure/" },
+      { "label": "Girls in Technology", "url": "/programmes/girls-in-technology/" },
+      { "label": "Our Approach", "url": "/programmes/our-approach/" }
+    ] },
+    { "label": "Impact", "id": "impact", "tone": "blue", "items": [
+      { "label": "Our Impact", "url": "/impact/our-impact/" },
+      { "label": "Projects", "url": "/impact/projects/" },
+      { "label": "Gallery", "url": "/impact/gallery/" }
+    ] },
+    { "label": "News", "url": "/news/" },
+    { "label": "Get Involved", "id": "get-involved", "tone": "purple", "align": "right", "items": [
+      { "label": "Volunteer", "url": "/get-involved/#volunteer" },
+      { "label": "Partner with Us", "url": "/get-involved/#partner" },
+      { "label": "Support", "url": "/get-involved/#support" },
+      { "label": "Contact", "url": "/contact/" }
+    ] }
   ],
 
-  "headerButton": { "label": "Get Involved", "url": "/get-involved/" },
+  "headerButton": { "label": "Support our work", "url": "/get-involved/#support" },
 
   "legalLinks": [
     { "label": "Privacy Policy", "url": "/privacy-policy/" },

@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+permalink: /programmes/girls-in-technology/
+pageKey: girlsInTechnology
+---
+{#- Copy: src/_data/pages/girlsInTechnology.json -#}
+{%- import "components/ui.njk" as ui with context -%}
+{%- set c = pages.girlsInTechnology -%}
+
+{{ ui.header(c.header, "purple") }}
+
+<section class="band band--white" aria-label="Opening statement">
+  <div class="wrap band__inner">
+    <div class="split split--media-first">
+      <div class="split__copy">
+        <p class="lead">{{ c.opening.text }}</p>
+      </div>
+      {{ ui.slot(c.opening.photoLabel, c.opening.photo, "lilac", "photo--h420") }}
+    </div>
+  </div>
+</section>
+
+<section class="band band--purple" aria-label="What we believe">
+  <div class="wrap band__inner">
+    <p class="big-sentence reveal">{{ c.belief }}</p>
+  </div>
+</section>
+
+<section class="band band--pale" aria-labelledby="commit-heading">
+  <div class="wrap band__inner stack">
+    <div class="section-head">
+      {{ ui.label(c.commitmentsLabel) }}
+      <h2 id="commit-heading" class="visually-hidden">{{ c.commitmentsLabel }}</h2>
+    </div>
+    <div class="grid grid--3">
+      {%- for cm in c.commitments %}
+      <article class="card card--white card--top-{{ cm.tone }} reveal">
+        <span class="card__num" aria-hidden="true">{{ "0" ~ loop.index }}</span>
+        <h3>{{ cm.title }}</h3>
+        <p>{{ cm.text }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ui.appeal() }}

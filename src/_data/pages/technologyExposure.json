@@ -1,0 +1,29 @@
+{
+  "_comment": "Programmes: Technology Exposure.",
+  "meta": {
+    "title": "Technology Exposure | LightLearnTech",
+    "description": "From a first technology class to a Programming or Robotics track, in schools and camps alike."
+  },
+  "header": { "label": "Technology Exposure", "heading": "From first contact to real skill.", "intro": "" },
+  "intro": {
+    "text": "Many of the students we meet have never used the technology that is reshaping their world. This programme gives them a proper introduction, then a track to grow in.",
+    "photoLabel": "Learners at laptops",
+    "photo": { "src": "", "alt": "" }
+  },
+  "stagesLabel": "Four stages",
+  "stages": [
+    { "title": "Find the interest", "text": "Learners aged 11 to 17 take a basic assessment of their learning level, interests and potential." },
+    { "title": "Introduce the technology", "text": "Selected learners join a general class covering the fundamentals of technology, programming and robotics." },
+    { "title": "Choose a track", "text": "Those who show understanding, interest and commitment move into Programming or Robotics." },
+    { "title": "Keep growing", "text": "Learners move from the basics to more advanced concepts, projects and challenges." }
+  ],
+  "tracksLabel": "Two tracks",
+  "tracks": [
+    { "title": "Programming track", "text": "Computational thinking, problem-solving and writing real programs.", "icon": "code", "tone": "blue" },
+    { "title": "Robotics track", "text": "Building, testing and fixing with affordable robotics kits.", "icon": "bot", "tone": "purple" }
+  ],
+  "beyond": {
+    "heading": "Beyond the classroom",
+    "text": "As their skills grow, learners are encouraged into competitions, innovation challenges and collaborative projects that connect them with the wider world."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "colors": {
+    "blue": "#1F44C7",
+    "blueDark": "#16339A",
+    "navy": "#0D1B4C",
+    "purple": "#5B2DAE",
+    "purpleDark": "#4A2496",
+    "plum": "#3E1C8A",
+    "yellow": "#F6B91C",
+    "yellowText": "#FFD257",
+    "pale": "#EEF2FF",
+    "lilac": "#F3EEFC",
+    "pageBg": "#FFFFFF",
+    "ink": "#141A33",
+    "slate": "#4A5270",
+    "line": "#DDE4F7"
+  },
+  "fonts": {
+    "heading": "fraunces",
+    "body": "inter"
+  },
+  "type": {
+    "baseSize": 17,
+    "headingScale": 1,
+    "headingWeight": 600,
+    "lineHeight": 1.6
+  },
+  "buttons": {
+    "radius": 8,
+    "paddingY": 13,
+    "paddingX": 28,
+    "fontSize": 16,
+    "fontWeight": 600,
+    "uppercase": false
+  },
+  "layout": {
+    "maxWidth": 1200,
+    "sectionSpacing": 1,
+    "radius": 8
+  }
+}
