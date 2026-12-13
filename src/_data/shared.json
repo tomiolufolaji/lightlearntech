@@ -49,8 +49,10 @@
       "photoLabel": "Girls taking part in a session",
       "tone": "navy",
       "photo": {
-        "src": "",
-        "alt": ""
+        "src": "/assets/img/photos/idp-camp-10.webp",
+        "alt": "Girls and boys working on worksheets as a LightLearnTech volunteer hands out pencils",
+        "width": 1600,
+        "height": 1200
       }
     }
   ],
@@ -149,7 +151,7 @@
         "Desks and safe storage for equipment"
       ],
       "givingHeading": "Giving details",
-      "giving": "[Bank account or payment link]. To give equipment or materials, write to {email}."
+      "giving": "To give money, equipment or materials, write to {email}."
     }
   },
   "faq": {

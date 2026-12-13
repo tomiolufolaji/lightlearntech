@@ -56,6 +56,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("projects", (api) =>
     api
       .getFilteredByGlob(`${SRC}/projects/*.md`)
+      .filter((p) => !p.data.draft)
       .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   );
 
@@ -85,11 +86,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
 
   // Placeholders: wrap any [SQUARE BRACKET] text in a visible marker; {email} becomes the contact email.
+  // True when a value has real content once any [placeholder] text is taken out.
+  eleventyConfig.addFilter("filled", (str) => String(str ?? "").replace(/\[[^\]]*\]/g, "").trim().length > 0);
+
+  // Unfinished [placeholder] text is left out of the published site.
   eleventyConfig.addFilter("ph", function (str) {
     const email = this.ctx?.site?.contact?.email || "[YOUR EMAIL]";
     const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     return esc(str)
-      .replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>')
+      .replace(/\s*\[([^\]]+)\]/g, "")
       .replace(/\{email\}/g, `<a href="mailto:${email}">${email}</a>`);
   });
 

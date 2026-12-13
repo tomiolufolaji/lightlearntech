@@ -21,8 +21,8 @@ pageKey: projects
         <h2 id="featured-heading"><a class="title-link" href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
         <div class="meta">
           {{ ui.status(featured.data.status) }}
-          {%- if featured.data.location %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ featured.data.location | ph | safe }}</span>{% endif %}
-          {%- if featured.data.projectDate %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ featured.data.projectDate | ph | safe }}</span>{% endif %}
+          {%- if featured.data.location | filled %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ featured.data.location | ph | safe }}</span>{% endif %}
+          {%- if featured.data.projectDate | filled %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ featured.data.projectDate | ph | safe }}</span>{% endif %}
         </div>
         <p>{{ featured.data.summary | ph | safe }}</p>
         <a class="more" href="{{ featured.url }}">{{ c.featuredLinkLabel }} {{ iconSvg("arrow-right") | safe }}</a>
@@ -42,8 +42,8 @@ pageKey: projects
         <div class="project-card__body">
           <div class="meta">
             {{ ui.status(p.data.status) }}
-            {%- if p.data.location %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ p.data.location | ph | safe }}</span>{% endif %}
-            {%- if p.data.projectDate %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ p.data.projectDate | ph | safe }}</span>{% endif %}
+            {%- if p.data.location | filled %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ p.data.location | ph | safe }}</span>{% endif %}
+            {%- if p.data.projectDate | filled %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ p.data.projectDate | ph | safe }}</span>{% endif %}
           </div>
           <h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3>
           <p>{{ p.data.summary | ph | safe }}</p>

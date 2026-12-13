@@ -34,6 +34,7 @@ pageKey: news
   </div>
 </section>
 
+{%- if hasStories %}
 <section class="band band--pale" aria-labelledby="stories-heading">
   <div class="wrap band__inner stack stack--tight">
     <h2 id="stories-heading">{{ c.storiesHeading }}</h2>
@@ -43,11 +44,11 @@ pageKey: news
       {%- endfor %}
     </ul>
     <ul class="grid grid--3 plain-list">
-      {%- for s in (stories if hasStories else c.suggested) %}
+      {%- for s in stories %}
       <li class="story-card reveal">
         {{ ui.slot(s.title, s.photo, s.tint or "blue-2") }}
         <div class="story-card__body">
-          <div class="meta"><span>{{ s.category | ph | safe }}</span><span>{{ s.date | ph | safe }}</span></div>
+          <div class="meta">{% if s.category | filled %}<span>{{ s.category | ph | safe }}</span>{% endif %}{% if s.date | filled %}<span>{{ s.date | ph | safe }}</span>{% endif %}</div>
           <h3>{% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</h3>
           <p>{{ s.summary | ph | safe }}</p>
         </div>
@@ -56,5 +57,6 @@ pageKey: news
     </ul>
   </div>
 </section>
+{%- endif %}
 
 {{ ui.appeal() }}

@@ -5,13 +5,13 @@
     "description": "Project updates, field reports and milestones from LightLearnTech."
   },
   "header": { "label": "News", "heading": "News and stories.", "intro": "Project updates, field reports and milestones from LightLearnTech." },
-  "emptyText": "Our first stories are on their way. Follow us on [social handle] to hear them first.",
+  "emptyText": "Our first stories are on their way.",
   "featuredLinkLabel": "Read the story",
   "storiesHeading": "All stories",
   "filters": ["All", "Project updates", "Field reports", "Student activities", "Technology", "Announcements"],
   "stories": [],
   "suggested": [
-    { "title": "What we saw in Benue", "category": "[Category]", "date": "[Date]", "summary": "[One-line summary]", "tint": "blue-2" },
-    { "title": "LightLearnTech and XploreSTEMi: working together", "category": "[Category]", "date": "[Date]", "summary": "[One-line summary]", "tint": "lilac" }
+    { "title": "What we saw in Benue", "category": "", "date": "", "summary": "", "tint": "blue-2" },
+    { "title": "LightLearnTech and XploreSTEMi: working together", "category": "", "date": "", "summary": "", "tint": "lilac" }
   ]
 }

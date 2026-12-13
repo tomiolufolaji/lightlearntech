@@ -11,8 +11,8 @@ layout: layouts/base.njk
       <h1 id="page-heading">{{ title }}</h1>
       <div class="meta meta--light">
         {{ ui.status(status) }}
-        {%- if location %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ location | ph | safe }}</span>{% endif %}
-        {%- if projectDate %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ projectDate | ph | safe }}</span>{% endif %}
+        {%- if location | filled %}<span class="meta-item">{{ iconSvg("map-pin") | safe }}{{ location | ph | safe }}</span>{% endif %}
+        {%- if projectDate | filled %}<span class="meta-item">{{ iconSvg("calendar") | safe }}{{ projectDate | ph | safe }}</span>{% endif %}
       </div>
       <p class="page-header__intro">{{ summary | ph | safe }}</p>
     </div>
@@ -22,20 +22,22 @@ layout: layouts/base.njk
 <section class="band band--white" aria-label="Project details">
   <div class="wrap wrap--reading band__inner project-detail">
     {%- for s in sections %}
-    {%- if loop.index == 4 %}
-    <div class="project-block">
-      <h2>Photos and video</h2>
-      <div class="grid grid--2">
-        {{ ui.slot(photoLabel, photo, "blue", "photo--h230") }}
-        {{ ui.slot("[YOUR PHOTO OR VIDEO]", photo2, "lilac", "photo--h230", "") }}
-      </div>
-    </div>
-    {%- endif %}
+    {%- if s.text | filled %}
     <div class="project-block">
       <h2>{{ s.heading }}</h2>
       <p>{{ s.text | ph | safe }}</p>
     </div>
+    {%- endif %}
     {%- endfor %}
+    {%- if (photo and photo.src) or (photo2 and photo2.src) %}
+    <div class="project-block">
+      <h2>Photos</h2>
+      <div class="grid grid--2">
+        {{ ui.slot(photoLabel, photo, "blue", "photo--h230") }}
+        {{ ui.slot("", photo2, "lilac", "photo--h230", "") }}
+      </div>
+    </div>
+    {%- endif %}
     {{ content | emailLinks(site.contact.email) | safe }}
   </div>
 </section>

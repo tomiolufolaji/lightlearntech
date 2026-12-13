@@ -4,7 +4,7 @@
     "title": "Our Team | LightLearnTech",
     "description": "The people behind LightLearnTech."
   },
-  "header": { "label": "Our team", "heading": "The people behind LightLearnTech.", "intro": "[One line describing your team.]" },
+  "header": { "label": "Our team", "heading": "The people behind LightLearnTech.", "intro": "" },
   "members": [
     {
       "name": "Peace Hanoch M.",

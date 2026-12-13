@@ -2,27 +2,28 @@
 {
   "title": "Secondary School Technology Outreach",
   "order": 2,
-  "status": "[Planned, Under way or Completed]",
-  "location": "[Schools visited, location and dates.]",
+  "draft": true,
+  "status": "",
+  "location": "",
   "projectDate": "",
   "photoLabel": "A secondary school visit",
-  "summary": "Visits to secondary schools in our community, where we met students with little or no exposure to technology and saw how few girls came forward. [What was done on the visits.]",
+  "summary": "Visits to secondary schools in our community, where we met students with little or no exposure to technology and saw how few girls came forward.",
   "sections": [
     {
       "heading": "Purpose",
-      "text": "[Purpose]"
+      "text": ""
     },
     {
       "heading": "What we did",
-      "text": "[What was done on the visits.]"
+      "text": ""
     },
     {
       "heading": "What we found",
-      "text": "[What we found]"
+      "text": ""
     },
     {
       "heading": "Next steps",
-      "text": "[Next steps]"
+      "text": ""
     }
   ],
   "description": "Secondary School Technology Outreach: LightLearnTech visits to secondary schools in its community.",

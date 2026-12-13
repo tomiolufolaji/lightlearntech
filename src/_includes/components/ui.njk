@@ -30,6 +30,7 @@
   tint: blue | blue-2 | blue-3 | lilac | lilac-2 | on-blue | on-purple | on-navy
 -#}
 {% macro photo(text, tint="blue", cls="", img=null, caption="") -%}
+{%- if img and (img.src or img.file) %}
 {%- set cap = caption or (img and img.caption) -%}
 <figure class="photo photo--tint-{{ tint }} {{ cls }}">
   {%- if img and img.src %}
@@ -41,13 +42,9 @@
     <img src="/assets/img/photos/{{ img.file }}-800.jpg" alt="{{ img.alt }}" width="{{ img.width or 1600 }}" height="{{ img.height or 1067 }}" loading="lazy" decoding="async">
   </picture>
   {%- if cap %}<figcaption>{{ cap }}</figcaption>{% endif %}
-  {%- else %}
-  <div class="photo__ph">
-    {{ iconSvg("image") | safe }}
-    <span>{{ text | ph | safe }}</span>
-  </div>
   {%- endif %}
 </figure>
+{%- endif %}
 {%- endmacro %}
 
 {#-
@@ -148,7 +145,7 @@
 
 {#- Status tag for projects -#}
 {% macro status(s) -%}
-{%- if s %}<span class="tag tag--{{ s | anchor }}">{{ s | ph | safe }}</span>{% endif -%}
+{%- if s | filled %}<span class="tag tag--{{ s | anchor }}">{{ s | ph | safe }}</span>{% endif -%}
 {%- endmacro %}
 
 {#-

@@ -7,6 +7,10 @@ pageKey: gallery
     Only real LightLearnTech photos and videos. No displaced child's face or name without a guardian's consent. -#}
 {%- import "components/ui.njk" as ui with context -%}
 {%- set c = pages.gallery -%}
+{#- Items without a photo stay in the content but are not shown. -#}
+{%- set items = [] -%}
+{%- set catList = [] -%}
+{%- for it in c.items %}{% if it.photo and (it.photo.src or it.photo.file) %}{% set _n = items.push(it) %}{% set _c = catList.push(it.categories) %}{% endif %}{% endfor -%}
 
 {{ ui.header(c.header) }}
 
@@ -15,11 +19,13 @@ pageKey: gallery
     <h2 id="gallery-heading" class="visually-hidden">Photos and videos</h2>
     <ul class="filters" aria-label="Filter the gallery">
       {%- for f in c.filters %}
+      {%- if f.key == "all" or (" " ~ f.key ~ " ") in (" " ~ (catList | join(" ")) ~ " ") %}
       <li><button class="filter" type="button" data-filter="{{ f.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f.label }}</button></li>
+      {%- endif %}
       {%- endfor %}
     </ul>
     <ul class="gallery" data-gallery>
-      {%- for it in c.items %}
+      {%- for it in items %}
       <li class="gallery__item" data-category="{{ it.categories }}">
         <button type="button" aria-label="Open larger: {{ it.label }}">
           {{ ui.slot(it.label, it.photo, "blue" if loop.index % 2 else "lilac-2") }}
